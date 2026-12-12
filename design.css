@@ -459,3 +459,41 @@ body.light .dance-navigation .autoplay-toggle[aria-pressed=true] { color: var(--
   .hero h1 .hero-accent { background: none; color: CanvasText; }
   .primary, .more, .dance-navigation button { border: 1px solid ButtonText; }
 }
+
+/* Keep viewing preferences together above the recording. */
+.dance-navigation { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#dialogAuto { margin-right:auto; }
+.dialog-top, .room-header-controls { gap:9px; flex-wrap:wrap; }
+.dialog-top .autoplay-toggle, .room-header-controls .autoplay-toggle {
+  margin:0; border:0; padding:0; min-height:44px; gap:8px; font-size:max(15px,.76em);
+  background:none; color:var(--text); direction:ltr;
+}
+.dialog-top .autoplay-toggle:before, .room-header-controls .autoplay-toggle:before {
+  width:36px; height:21px; border:0; border-radius:20px;
+  background:radial-gradient(circle at 10px 50%,var(--panel) 7px,transparent 8px),var(--muted);
+}
+.dialog-top .autoplay-toggle[aria-pressed=true]:before, .room-header-controls .autoplay-toggle[aria-pressed=true]:before {
+  background:radial-gradient(circle at 26px 50%,var(--panel) 7px,transparent 8px),var(--accent);
+}
+#language,.player-language,.room-header-controls .player-language,#deck #deckLanguage {
+  border-radius:999px; width:auto; padding:0 13px; min-height:44px;
+  border:1px solid var(--control-border); background:var(--input); color:var(--text);
+  font-weight:500; line-height:1;
+}
+#deck #deckLanguage {justify-content:center;color:#e1f4ff;background:#10273e;border-color:#54718b;width:auto;font-size:14px}
+@media(max-width:760px){
+  .dialog-top,.room-header-controls{gap:7px}
+  #language{width:64px;padding-inline:4px}
+  .player-language,.room-header-controls .player-language{padding-inline:11px;font-size:14px}
+  .room-header-controls{width:100%;justify-content:flex-start}
+  .room-header-controls .room-close{margin-left:auto}
+}
+@media(max-width:405px){
+  .room-header-controls .room-close{width:44px;font-size:0;padding:0}
+  .room-header-controls .room-close:after{content:'×';font-size:24px}
+}
+@media(max-width:359px){
+  #language{width:50px;padding-inline:2px}
+  #deck #deckLanguage{font-size:12px;padding-inline:8px}
+  .dialog-top,.room-header-controls{gap:5px}
+}

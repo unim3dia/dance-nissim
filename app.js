@@ -196,8 +196,8 @@ function renderDance(){
     if(step<0)button.prepend(arrow);else button.append(arrow);
     button.onclick=()=>navigate(step);
     navigation.append(button);
-    if(step<0)navigation.append(createAutoplayControl(()=>video.play()));
   }
+  $('dialogAuto').replaceChildren(createAutoplayControl(()=>video.play()));
   body.append(headingRow,details,recordings,navigation);
   const related=createRelatedDances(g,d=>openDance(d,true));
   if(existing){
@@ -229,7 +229,7 @@ function bindDanceSwipe(card,navigate){
 function updateLanguageControl(button){button.textContent=lang==='he'?'English':'עברית';const label=t('Switch to English','מעבר לעברית');button.setAttribute('aria-label',label);button.title=label}
 function languageControl(){const button=element('button','player-language');button.type='button';button.dataset.languageSwitch='';updateLanguageControl(button);button.onclick=changeLanguage;return button}
 function changeLanguage(){lang=lang==='he'?'en':'he';write('language',lang);language();syncFavorites();localizeControls();document.dispatchEvent(new Event('nissim-language-change'))}
-function updateAutoplayControl(button){button.textContent=t('ניגון אוטומטי: ','Autoplay: ')+(autoPlay?t('פועל','On'):t('כבוי','Off'));button.setAttribute('aria-pressed',autoPlay)}
+function updateAutoplayControl(button){button.textContent=t('ניגון אוטומטי','Autoplay');button.title=autoPlay?t('פועל','On'):t('כבוי','Off');button.setAttribute('aria-pressed',autoPlay)}
 function createAutoplayControl(onEnable){const button=element('button','autoplay-toggle');button.type='button';updateAutoplayControl(button);button.onclick=()=>{autoPlay=!autoPlay;write('autoplay',autoPlay);document.querySelectorAll('.autoplay-toggle').forEach(updateAutoplayControl);if(autoPlay)onEnable?.()};return button}
 function preferences(){
   const hour=new Date().getHours(),autoTheme=hour>=7&&hour<19?'light':'dark';

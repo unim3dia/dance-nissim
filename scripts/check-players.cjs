@@ -48,9 +48,10 @@ function mockVideo(host) {
   };
   videoMocks.set(host, controller); return controller;
 }
+const autoSlot = new Node("div");
 const context = vm.createContext({
   current: group, dances: [group], navigationKeys: [], tab: 'all', lang: 'en', autoPlay: true,
-  $: id => id === 'danceContent' ? content : dialog,
+  $: id => id === 'danceContent' ? content : id === 'dialogAuto' ? autoSlot : dialog,
   element: (tag, cls, text) => new Node(tag, cls, text),
   t: (he, en) => context.lang === 'he' ? he : en,
   title: () => context.lang === 'he' ? 'ריקוד' : 'Dance',
@@ -67,7 +68,7 @@ const context = vm.createContext({
 vm.runInContext(source.slice(source.indexOf('function renderDance(){'), source.indexOf('function updateLanguageControl')), context);
 context.renderDance();
 assert.equal(content.querySelector('.dance-stage-card').querySelector('.player'), content.querySelector('.player'));
-assert.deepEqual(content.querySelector('.dance-navigation').children.map(n => n.className), ['', 'autoplay-toggle', '']);
+assert.deepEqual(content.querySelector('.dance-navigation').children.map(n => n.className), ['', '']);
 assert.equal(content.querySelector('.related').parent, content, 'Keep exploring must be outside the floating viewing card');
 assert.equal(content.querySelector('.player').dataset.recordingId, 'dance-id');
 assert.equal(content.querySelector('.player').dataset.playback, 'loading');
@@ -86,7 +87,7 @@ context.autoPlay = false;
 content.querySelector('.recordings').children[1].onclick();
 assert.equal(content.querySelector('.player').dataset.playback, 'loading', 'An explicit video-choice tap must play even when automatic playback is off');
 context.autoPlay = true;
-content.querySelector('.autoplay-toggle').onEnable();
+autoSlot.querySelector('.autoplay-toggle').onEnable();
 assert.equal(mockVideo(content.querySelector('.player')).playCalls, 1, 'Enabling autoplay must command the existing player');
 assert.equal(content.querySelector('iframe'), lessonFrame, 'Video choices and autoplay must not rebuild the iframe');
 const live = { id: 'live-id', type: 'live' };
@@ -125,11 +126,11 @@ for (const lang of ['he', 'en']) {
     });
     vm.runInContext(initialization + '\n' + autoplayLabel + '\nupdateAutoplayControl(button);', autoplayContext);
     assert.equal(button.attributes['aria-pressed'], String(saved ?? true));
-    assert.equal(button.textContent, lang === 'en' ? `Autoplay: ${(saved ?? true) ? 'On' : 'Off'}` : `ניגון אוטומטי: ${(saved ?? true) ? 'פועל' : 'כבוי'}`);
+    assert.equal(button.textContent, lang === 'en' ? 'Autoplay' : 'ניגון אוטומטי');
   }
 }
 assert.ok(!/מפגש עם האוסף|FROM THE COLLECTION/.test(discovery), 'Discovery counter text returned');
-assert.ok(discovery.includes('navigation.append(previous,auto,next);info.append(actions,navigation)'), 'Autoplay must sit between previous and next, below video choices');
+assert.ok(discovery.includes('headerControls.append(auto,close);navigation.append(previous,next);info.append(actions,navigation)'), 'Autoplay belongs in the header alongside language');
 for (const text of [source, discovery]) assert.ok(!/autoplayNote|swipe-hint/.test(text), 'Removed helper messages must not return');
 assert.ok(discovery.includes('createRelatedDances(g,') && discovery.includes('else room.append(related)'), 'Discovery must include Keep exploring outside the viewing card');
 assert.ok(!discovery.includes('Open on YouTube'), 'Discovery must not add a separate YouTube link');
