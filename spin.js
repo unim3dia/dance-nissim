@@ -342,9 +342,6 @@
         cy,
         width: rect.width,
         base: year(list[idx]) || 2030,
-        prev: pos,
-        v: 0,
-        time: e.timeStamp,
         start: pos,
         dist: 0,
         angle: Math.atan2(e.clientY - cy, e.clientX - cx),
@@ -369,9 +366,6 @@
         pos += (Math.atan2(Math.sin(da), Math.cos(da)) * 180) / Math.PI / 32;
         s.angle = angle;
       } else pos = s.start - dx / 56;
-      s.v = 0.45 * s.v + (0.55 * (pos - s.prev)) / Math.max(7, e.timeStamp - s.time);
-      s.prev = pos;
-      s.time = e.timeStamp;
       draw();
     };
     el.onpointerup = (e) => {
@@ -383,17 +377,9 @@
         return;
       }
       if (s.dist < 5) return play();
-      move(
-        Math.round(
-          pos +
-            (reduce.matches || e.timeStamp - s.time > 90 ? 0 : Math.max(-18, Math.min(18, s.v * 145))),
-        ),
-      );
+      // Keep the fractional rotation. draw() already selects the nearest dance.
     };
-    el.onpointercancel = () => {
-      state = null;
-      move(Math.round(pos));
-    };
+    el.onpointercancel = () => { state = null; };
     el.onkeydown = (e) => {
       let d = ['ArrowRight', 'ArrowUp'].includes(e.key)
         ? 1
