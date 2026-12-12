@@ -193,7 +193,51 @@
       else img.onerror();
     }
   }
+  // A closed ellipse in lightness and hue. Coprime turns give every dance
+  // its own phase, with the same small step across the wraparound.
+  function titleColor(position, count, adjustment = 0) {
+    const gcd = (a, b) => b ? gcd(b, a % b) : a;
+    let turns = Math.max(1, Math.round(count / 42));
+    while (turns > 1 && gcd(turns, count) !== 1) turns--;
+    const phase = 2 * Math.PI * position * turns / count;
+    const orbit = 2 * Math.PI * position / count;
+    const lightness = 85 + adjustment + 2.8 * Math.cos(phase) + 1.4 * Math.sin(orbit);
+    const chroma = 0.088 + 0.016 * Math.cos(orbit);
+    const hue = 226 + 62 * Math.sin(phase);
+    return `oklch(${lightness.toFixed(4)}% ${chroma.toFixed(5)} ${hue.toFixed(4)})`;
+  }
+  // Resolve 8-bit collisions once, only when the machine is first opened.
+  function buildPalette(count) {
+    const canvas = document.createElement('canvas');
+    canvas.width = count;
+    canvas.height = 1;
+    const ctx = canvas.getContext('2d');
+    if (!ctx || !CSS.supports('color', 'oklch(85% 0.09 220)')) return null;
+    const palette = Array.from({ length: count }, (_, i) => titleColor(i, count));
+    palette.forEach((color, i) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(i, 0, 1, 1);
+    });
+    const pixels = new Uint32Array(ctx.getImageData(0, 0, count, 1).data.buffer);
+    const used = new Set();
+    pixels.forEach((pixel, i) => {
+      for (let attempt = 1; used.has(pixel) && attempt <= 12; attempt++) {
+        const offset = Math.ceil(attempt / 2) * (attempt % 2 ? 0.32 : -0.32);
+        palette[i] = titleColor(i, count, offset);
+        ctx.fillStyle = palette[i];
+        ctx.fillRect(0, 0, 1, 1);
+        pixel = new Uint32Array(ctx.getImageData(0, 0, 1, 1).data.buffer)[0];
+      }
+      used.add(pixel);
+    });
+    return palette;
+  }
+  let palette;
   function draw() {
+    if (palette === undefined) palette = buildPalette(list.length);
+    q('h1').style.color = Number.isInteger(pos) && palette
+      ? palette[mod(pos)]
+      : titleColor(pos, list.length);
     q('.rotor').style.transform = q('.marker').style.transform = 'rotate(' + pos * 32 + 'deg)';
     glow();
     const n = mod(Math.round(pos));

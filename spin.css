@@ -564,3 +564,5 @@ body.spinning:before {
     display: none;
   }
 }
+
+.dial-link svg { width: 29px; height: 29px; stroke-linejoin: round; }
