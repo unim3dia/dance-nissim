@@ -565,4 +565,92 @@ body.spinning:before {
   }
 }
 
-.dial-link svg { width: 29px; height: 29px; stroke-linejoin: round; }
+.dial-link svg {
+  width: 29px;
+  height: 29px;
+  stroke-linejoin: round;
+}
+#deck .favorite[aria-pressed='true'] svg {
+  fill: #ffaad9;
+  stroke: #ffcaea;
+  filter: drop-shadow(0 0 7px #fb88db77);
+}
+#deck #mix[aria-pressed='true'] {
+  color: #c6edff;
+  background: #29527a;
+  box-shadow: inset 0 0 0 1px #acdfff;
+}
+#deck .notice:not(:empty) {
+  position: absolute;
+  bottom: 15%;
+  padding: 9px 16px;
+  border-radius: 18px;
+  background: #183554;
+  color: white;
+  pointer-events: none;
+  z-index: 5;
+  font-size: 15px;
+}
+#deck .song {
+  border-radius: 6px;
+  font: inherit;
+  letter-spacing: inherit;
+}
+#deck .song:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+#deck .screen {
+  inset: 11%;
+  background: #040b17;
+  overflow: hidden;
+  pointer-events: auto;
+  transition: opacity 0.15s;
+}
+#deck .screen.tuning {
+  opacity: 0.25;
+}
+#deck .screen iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+#deck:has(.radio:not([hidden])) {
+  --size: max(258px, min(93vw, 45dvh, 480px));
+}
+#deck .radio {
+  width: min(94%, 368px);
+  margin: 0 auto;
+}
+#deck .radioBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  font-size: 15px;
+}
+#deck .radioBar button {
+  border-radius: 20px;
+  padding: 0 13px;
+  color: #c9e5ff;
+  background: #10233c;
+  border: 1px solid #92caff44;
+}
+#deck .full {
+  color: #ccefff;
+}
+.remaining {
+  font-variant-numeric: tabular-nums;
+  color: #bcdef5;
+}
+#deck:has(.radio:not([hidden])) .tip {
+  display: none;
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #deck .turntable {
+    grid-row: 2/7;
+  }
+}

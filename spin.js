@@ -46,8 +46,9 @@
   const svg = (d) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
   deck.innerHTML = `<canvas aria-hidden="true"></canvas><div class="console">
 <div class="rail"><button id="browse">${svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}<span></span></button><div class="insignia"></div><button id="deckLanguage"></button></div>
-<div class="turntable" role="slider" tabindex="0" aria-valuemin="1"><div class="platter"></div><div class="rotor"></div><div class="marker"></div><div class="window"></div></div>
-<div class="caption" aria-live="polite"><h1></h1><div class="credits"></div></div>
+<div class="turntable" role="slider" tabindex="0" aria-valuemin="1"><div class="platter"></div><div class="rotor"></div><div class="marker"></div><div class="window"></div><div class="screen" hidden></div></div>
+<div class="radio" hidden><div class="radioBar"><button class="exitRadio"></button><span class="remaining" dir="ltr"></span><button class="full"></button></div></div>
+<div class="notice" role="status"></div><div class="caption" aria-live="polite"><h1><button class="song"></button></h1><div class="credits"></div></div>
 <div class="tuner" role="slider" tabindex="0" aria-valuemin="1"><span class="era"></span><div class="scale"></div></div>
 <div class="transport"><button id="mix">${svg('M3 6h3q2 0 4 3l4 6q2 3 4 3h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3')}</button>
 <button class="step" id="back">${svg('M4 5h3v14H4zM20 4 7 12l13 8z')}</button>
@@ -156,11 +157,15 @@
       warmFrames.set(g, image);
     }
   }
-  window.addEventListener('load', () => {
-    const prepare = () => warm(active ? 2 : 1);
-    if ('requestIdleCallback' in window) window.requestIdleCallback(prepare, { timeout: 1500 });
-    else setTimeout(prepare, 350);
-  }, { once: true });
+  window.addEventListener(
+    'load',
+    () => {
+      const prepare = () => warm(active ? 2 : 1);
+      if ('requestIdleCallback' in window) window.requestIdleCallback(prepare, { timeout: 1500 });
+      else setTimeout(prepare, 350);
+    },
+    { once: true },
+  );
 
   function renderFrame(g) {
     const img = warmFrames.get(g) || new Image();
@@ -196,14 +201,14 @@
   // A closed ellipse in lightness and hue. Coprime turns give every dance
   // its own phase, with the same small step across the wraparound.
   function titleColor(position, count, adjustment = 0) {
-    const gcd = (a, b) => b ? gcd(b, a % b) : a;
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
     let turns = Math.max(1, Math.round(count / 42));
     while (turns > 1 && gcd(turns, count) !== 1) turns--;
-    const phase = 2 * Math.PI * position * turns / count;
-    const orbit = 2 * Math.PI * position / count;
-    const lightness = 85 + adjustment + 2.8 * Math.cos(phase) + 1.4 * Math.sin(orbit);
-    const chroma = 0.088 + 0.016 * Math.cos(orbit);
-    const hue = 226 + 62 * Math.sin(phase);
+    const phase = (2 * Math.PI * position * turns) / count;
+    const orbit = (2 * Math.PI * position) / count;
+    const lightness = 83 + adjustment + 2.2 * Math.cos(phase) + 1.4 * Math.sin(orbit);
+    const chroma = 0.104 + 0.012 * Math.cos(orbit);
+    const hue = 277 + 42 * Math.sin(phase);
     return `oklch(${lightness.toFixed(4)}% ${chroma.toFixed(5)} ${hue.toFixed(4)})`;
   }
   // Resolve 8-bit collisions once, only when the machine is first opened.
@@ -235,19 +240,19 @@
   let palette;
   function draw() {
     if (palette === undefined) palette = buildPalette(list.length);
-    q('h1').style.color = Number.isInteger(pos) && palette
-      ? palette[mod(pos)]
-      : titleColor(pos, list.length);
+    q('h1').style.color =
+      Number.isInteger(pos) && palette ? palette[mod(pos)] : titleColor(pos, list.length);
     q('.rotor').style.transform = q('.marker').style.transform = 'rotate(' + pos * 32 + 'deg)';
     glow();
     const n = mod(Math.round(pos));
     if (idx === n) return;
+    const changed = idx !== -1;
     idx = n;
     const g = list[idx],
       y = year(g),
       yi = years.indexOf(y),
       label = y || t('ללא שנה', 'Undated');
-    q('h1').textContent = title(g);
+    q('.song').textContent = title(g);
     q('h1').classList.toggle('long', title(g).length > 20);
     q('.credits').textContent = [name(g.main), shape(g.main)].filter(Boolean).join('  ·  ');
     q('.era').textContent = label;
@@ -258,6 +263,9 @@
     q('.go').setAttribute('aria-label', t('צפייה בריקוד ', 'Play ') + title(g));
     const had = q('#saveSlot').contains(document.activeElement);
     q('#saveSlot').replaceChildren(favorite(g));
+    syncFavorites();
+    controls();
+    if (session && changed) tune(session);
     if (had) q('.favorite').focus({ preventScroll: true });
     deck.style.setProperty('--tint', 200 + Math.round(14 * Math.sin(idx * 0.42)));
     scale.replaceChildren();
@@ -310,6 +318,7 @@
     }
   }
   function play() {
+    endRadio();
     stop();
     pos = idx;
     draw();
@@ -321,7 +330,7 @@
   function drag(el, isYear) {
     let state;
     el.onpointerdown = (e) => {
-      if (!e.isPrimary || e.button !== 0) return;
+      if (!e.isPrimary || e.button !== 0 || screen.contains(e.target)) return;
       stop();
       const rect = el.getBoundingClientRect(),
         cx = rect.left + rect.width / 2,
@@ -407,16 +416,242 @@
   }
   drag(disc, false);
   drag(tuner, true);
-  q('.go').onclick = play;
-  q('#ahead').onclick = () => move(Math.round(pos) + 1);
-  q('#back').onclick = () => move(Math.round(pos) - 1);
-  q('#mix').onclick = () => {
+  const stage = q('.radio'),
+    screen = q('.screen'),
+    go = q('.go'),
+    mix = q('#mix'),
+    playIcon = go.innerHTML;
+  let shuffle = read('dial-shuffle', false),
+    session = null,
+    feedback,
+    metadata;
+  const history = [];
+  function notice(text) {
+    clearTimeout(feedback);
+    q('.notice').textContent = text;
+    feedback = setTimeout(() => (q('.notice').textContent = ''), 1900);
+  }
+  function controls() {
+    const running = session && !session.paused;
+    go.innerHTML = running ? svg('M5 4h5v16H5zM14 4h5v16h-5z') : playIcon;
+    go.setAttribute(
+      'aria-label',
+      running ? t('השהיה', 'Pause') : t('ניגון דקה מכל ריקוד', 'Play one-minute previews'),
+    );
+    mix.setAttribute('aria-pressed', shuffle);
+    mix.setAttribute('aria-label', t('ניגון אקראי', 'Shuffle'));
+    q('.full').textContent = t('לריקוד המלא', 'Watch full dance');
+    q('.exitRadio').textContent = t('עצירה', 'Stop');
+    q('.song').title = t('פתיחת הריקוד', 'Open dance');
+    q('.tip span').textContent = session
+      ? t('דקה מכל ריקוד', 'One minute per dance')
+      : t('סובבו את התקליט או החליקו בין השנים', 'Spin the record or slide through the years');
+  }
+  function endRadio() {
+    const old = session;
+    session = null;
+    if (!old) return;
+    clearTimeout(old.stall);
+    clearInterval(old.clock);
+    clearTimeout(old.timer);
+    clearTimeout(old.wait);
+    old.player?.destroy();
+    screen.replaceChildren();
+    stage.hidden = true;
+    screen.hidden = true;
+    controls();
+    glow();
+  }
+  function step(dir) {
     stop();
-    pos = shuffleIndex();
+    const before = idx;
+    const next =
+      dir < 0 && history.length ? history.pop() : dir > 0 && shuffle ? shuffleIndex() : mod(idx + dir);
+    if (dir > 0) {
+      history.push(before);
+      if (history.length > list.length) history.shift();
+    }
+    if (!session && !shuffle && Math.abs(next - idx) === 1) return move(next);
+    pos = next;
     draw();
-    if (!reduce.matches)
-      disc.animate([{ transform: 'scale(.92)' }, { transform: 'scale(1)' }], { duration: 320 });
+  }
+  function tune(s) {
+    if (session !== s) return;
+    clearTimeout(s.timer);
+    clearTimeout(s.stall);
+    s.started = false;
+    s.id = null;
+    s.paused = false;
+    screen.classList.add('tuning');
+    q('.remaining').textContent = '…';
+    controls();
+    s.timer = setTimeout(() => {
+      if (!s.ready || s.paused || session !== s) return;
+      const g = list[idx];
+      remember(g);
+      const v = featuredRecordings(g)[0];
+      s.id = v.id;
+      const total = s.lengths[v.id] || 60;
+      s.start = Math.max(0, Math.floor((total - 60) / 2));
+      s.end = Math.min(total, s.start + 60);
+      s.player.getIframe().title = title(g);
+      s.player.loadVideoById({ videoId: v.id, startSeconds: s.start, endSeconds: s.end });
+      s.requested = performance.now();
+      s.stall = setTimeout(() => {
+        if (session !== s || s.started || s.paused) return;
+        if (++s.failures >= 3) {
+          endRadio();
+          notice(t('נסו שוב', 'Please try again'));
+          return;
+        }
+        step(1);
+      }, 8000);
+    }, 160);
+  }
+  function radio() {
+    if (session) {
+      const s = session;
+      if (!s.ready) {
+        endRadio();
+        return;
+      }
+      s.paused = !s.paused;
+      if (s.paused) s.player.pauseVideo();
+      else if (!s.id) tune(s);
+      else s.player.playVideo();
+      controls();
+      return;
+    }
+    stop();
+    pos = idx;
+    const s = (session = { failures: 0 });
+    stage.hidden = false;
+    screen.hidden = false;
+    controls();
+    glow();
+    q('.remaining').textContent = '…';
+    const fail = () => {
+      if (session === s) {
+        endRadio();
+        notice(t('נסו שוב', 'Please try again'));
+      }
+    };
+    s.wait = setTimeout(fail, 20000);
+    metadata ??= fetch('durations.json')
+      .then((r) => r.json())
+      .catch(() => {
+        metadata = null;
+        return {};
+      });
+    Promise.all([loadYouTubeAPI(), metadata])
+      .then(([YT, lengths]) => {
+        if (session !== s) return;
+        s.lengths = lengths;
+        const mount = element('div');
+        screen.replaceChildren(mount);
+        const valid = (e) =>
+          session === s &&
+          s.id &&
+          (!e.target.getVideoData?.()?.video_id || e.target.getVideoData().video_id === s.id);
+        s.player = new YT.Player(mount, {
+          host: 'https://www.youtube-nocookie.com',
+          width: '100%',
+          height: '100%',
+          playerVars: { controls: 0, playsinline: 1, rel: 0, origin: location.origin },
+          events: {
+            onReady: (e) => {
+              if (session !== s) return;
+              clearTimeout(s.wait);
+              s.ready = true;
+              e.target.getIframe().allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+              tune(s);
+              s.clock = setInterval(() => {
+                if (session !== s || !s.id || s.paused) return;
+                if (
+                  !s.started &&
+                  s.player.getPlayerState() === -1 &&
+                  performance.now() - s.requested > 1100
+                ) {
+                  s.requested = Infinity;
+                  if (s.retried !== s.id) {
+                    const id = s.id,
+                      failures = s.failures;
+                    endRadio();
+                    radio();
+                    session.retried = id;
+                    session.failures = failures;
+                    return;
+                  }
+                  s.player.playVideo();
+                }
+                if (s.player.getPlayerState() !== 1) return;
+                const left = s.end - s.player.getCurrentTime();
+                q('.remaining').textContent =
+                  left >= 60
+                    ? '1:00'
+                    : '0:' + String(Math.min(59, Math.max(0, Math.ceil(left)))).padStart(2, '0');
+                if (left <= 0) step(1);
+              }, 250);
+            },
+            onStateChange: (e) => {
+              if (!valid(e)) return;
+              if (e.data === 2 && !s.started) return;
+              if (e.data === 1) {
+                s.started = true;
+                s.retried = null;
+                clearTimeout(s.stall);
+              }
+              if (e.data === 0 && s.started && !s.paused) {
+                step(1);
+                return;
+              }
+              if (e.data === 1 || e.data === 2) {
+                s.paused = e.data === 2;
+                if (!s.paused) {
+                  s.failures = 0;
+                  screen.classList.remove('tuning');
+                }
+                controls();
+              }
+            },
+            onAutoplayBlocked: () => {
+              if (session === s) {
+                s.paused = true;
+                screen.classList.remove('tuning');
+                controls();
+                notice(t('לחצו לניגון', 'Tap Play to continue'));
+              }
+            },
+            onError: (e) => {
+              if (session !== s || !s.id) return;
+              if (++s.failures >= 3) return fail();
+              notice(t('הסרטון לא זמין, עוברים לריקוד הבא', 'Unavailable. Skipping to the next dance'));
+              step(1);
+            },
+          },
+        });
+      })
+      .catch(fail);
+  }
+  q('.exitRadio').onclick = endRadio;
+  q('.song').onclick = play;
+  q('.full').onclick = play;
+  go.onclick = radio;
+  q('#ahead').onclick = () => step(1);
+  q('#back').onclick = () => step(-1);
+  mix.onclick = () => {
+    shuffle = !shuffle;
+    write('dial-shuffle', shuffle);
+    controls();
+    notice(shuffle ? t('ניגון אקראי פעיל', 'Shuffle on') : t('לפי שנה', 'Playing by year'));
   };
+  q('#saveSlot').addEventListener('click', () =>
+    notice(
+      saved.has(list[idx].key)
+        ? t('נשמר במועדפים', 'Saved to favorites')
+        : t('הוסר מהמועדפים', 'Removed from favorites'),
+    ),
+  );
   q('#deckLanguage').onclick = changeLanguage;
   document.addEventListener('nissim-language-change', () => {
     if (active) local();
@@ -446,6 +681,7 @@
       glow();
       disc.focus({ preventScroll: true });
     } else if (leaving) {
+      endRadio();
       if (opened) $('danceDialog').close();
       clearTimeout(load);
       if (location.hash === '#collection') {
