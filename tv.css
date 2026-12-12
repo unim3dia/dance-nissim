@@ -1,0 +1,757 @@
+body.onair > :is(header, main, footer, .skip),
+body.onair:before {
+  display: none;
+}
+body.onair {
+  background: #060e1c;
+}
+#television {
+  min-height: 100dvh;
+  color: #f7f7fd;
+  background:
+    radial-gradient(ellipse at 72% 20%, #244c6c99, transparent 60%),
+    radial-gradient(ellipse at 15% 75%, #30274e77, transparent 50%), url(assets/weave.svg), #060e1c;
+  font:
+    17px/1.4 Heebo,
+    sans-serif;
+  padding: 0 max(16px, 4vw) 40px;
+}
+#television button,
+#television a,
+.backTV {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  padding: 0;
+  min-height: 44px;
+  border-radius: 14px;
+}
+#television svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bar,
+.program {
+  max-width: 1330px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bar {
+  height: 94px;
+}
+.bar > strong,
+.bar > div,
+.strip,
+.remote {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.bar > strong {
+  font:
+    600 28px Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.bar b {
+  font: 800 15px Heebo;
+  color: #101a31;
+  border-radius: 6px;
+  background: linear-gradient(125deg, #ffce9f, #fc9bcf);
+  padding: 2px 6px;
+  letter-spacing: 0.03em;
+}
+.bar i {
+  height: 25px;
+  width: 29px;
+  background: repeating-linear-gradient(90deg, #b9e6ff 0 3px, transparent 3px 6px);
+  clip-path: polygon(
+    0 39%,
+    20% 39%,
+    20% 10%,
+    40% 10%,
+    40% 0,
+    60% 0,
+    60% 24%,
+    80% 24%,
+    80% 36%,
+    100% 36%,
+    100% 64%,
+    80% 64%,
+    80% 76%,
+    60% 76%,
+    60% 100%,
+    40% 100%,
+    40% 90%,
+    20% 90%,
+    20% 61%,
+    0 61%
+  );
+}
+#television .bar :is(button, a),
+.backTV {
+  border: 1px solid #91afca61;
+  padding: 0 16px;
+  font-size: 15px;
+  border-radius: 24px;
+}
+.program {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(290px, 1fr);
+  align-items: start;
+  gap: 4vw;
+}
+.tube {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 0 0 1px #a5ddff60,
+    0 25px 60px -10px #0008,
+    0 0 54px #57bfff22;
+}
+#signal {
+  aspect-ratio: 16/9;
+  min-height: 200px;
+}
+#signal iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.strip {
+  justify-content: space-between;
+  margin: 15px 0 4px;
+  color: #b3daf4;
+  font-size: 16px;
+}
+#channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#channel:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff98bd;
+  box-shadow: 0 0 12px #ff749e;
+}
+#television #sound {
+  padding: 0 15px;
+  border-radius: 25px;
+  background: #212f47;
+  color: #fff;
+  border: 1px solid #739aba55;
+  font-size: 15px;
+}
+#sound svg {
+  width: 19px;
+}
+#television #tuneTitle {
+  font:
+    600 clamp(36px, 4vw, 58px) / 1.12 'Frank Ruhl Libre',
+    Georgia,
+    serif;
+  text-align: start;
+  letter-spacing: -0.02em;
+}
+#by,
+.row small {
+  color: #c2d5e8;
+}
+#by {
+  margin: 6px 0 20px;
+  font-size: 19px;
+}
+.remote {
+  border-radius: 52px;
+  justify-content: space-around;
+  max-width: 550px;
+  margin: auto;
+  padding: 10px 3%;
+  gap: 2px;
+  background: linear-gradient(#1e324a, #101f34);
+  box-shadow:
+    inset 0 1px #b9e1ff4a,
+    0 14px 32px #03081775;
+  border: 1px solid #91cfff27;
+}
+#television .remote button {
+  width: 44px;
+  border-radius: 50%;
+}
+#television :is(#prev, #next, #toggle) svg {
+  fill: currentColor;
+  stroke: none;
+  width: 30px;
+  height: 30px;
+}
+#television #toggle {
+  width: 70px;
+  height: 70px;
+  color: #0c2644;
+  background: linear-gradient(#fff, #b4e9ff 35%, #7ac1ec);
+  box-shadow:
+    inset 0 -3px 4px #22548650,
+    0 3px 0 #477eaa,
+    0 5px 16px #0008,
+    0 0 24px #91daff42;
+}
+#television .favorite[aria-pressed='true'] svg {
+  fill: #ffa6ce;
+  color: #ffa6ce;
+}
+#television #shuffle[aria-pressed='true'] {
+  color: #afe6ff;
+  background: #335578;
+}
+#statusTV {
+  text-align: center;
+  min-height: 28px;
+  font-size: 15px;
+  margin: 8px;
+  color: #b6ddff;
+}
+#up {
+  font-size: 25px;
+  margin: 0 0 12px;
+}
+#television .row {
+  display: grid;
+  grid-template-columns: 37% 1fr 16px;
+  width: 100%;
+  text-align: start;
+  padding: 15px 0;
+  gap: 14px;
+  border-bottom: 1px solid #b7dcff23;
+  border-radius: 0;
+}
+.row img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.row strong,
+.row small {
+  display: block;
+}
+.row small {
+  margin-top: 4px;
+  font-size: 14px;
+}
+#television .row svg {
+  width: 15px;
+  color: #9bcce3;
+}
+[dir='rtl'] .row svg {
+  transform: rotate(180deg);
+}
+#television button:hover,
+#television a:hover {
+  color: #ace3ff;
+}
+@media (max-width: 850px) {
+  .program {
+    display: block;
+  }
+  .bar {
+    height: 74px;
+  }
+  .bar > strong {
+    font-size: 23px;
+  }
+  .tube {
+    border-radius: 13px;
+  }
+  #signal {
+    aspect-ratio: 4/3;
+  }
+  #television .bar :is(button, a) {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .bar i {
+    display: none;
+  }
+  #by {
+    font-size: 17px;
+  }
+  .strip {
+    margin-top: 12px;
+  }
+  .remote {
+    padding: 8px 2%;
+  }
+  #television #toggle {
+    width: 62px;
+    height: 62px;
+  }
+  .feature {
+    max-width: 600px;
+    margin: auto;
+  }
+  aside {
+    max-width: 600px;
+    margin: auto;
+  }
+  #up {
+    font-size: 22px;
+    margin: 0;
+  }
+  .row img {
+    aspect-ratio: 16/9;
+  }
+}
+/* Brushed midnight aluminium, recessed glass and a softly lit speaker rail. */
+.tube {
+  --rail: clamp(9px, 1.22vw, 18px);
+  isolation: isolate;
+  position: relative;
+  overflow: visible;
+  padding: var(--rail) var(--rail) 0;
+  border-radius: calc(13px + var(--rail));
+  border: 1px solid transparent;
+  background:
+    repeating-linear-gradient(0deg, #ffffff08 0px, transparent 1px, #0000000c 2px, transparent 3px)
+      padding-box,
+    url(assets/weave.svg) padding-box,
+    radial-gradient(ellipse 80% 75% at 22% -12%, #7d9bae80, transparent 77%) padding-box,
+    linear-gradient(127deg, #43596f, #253448 29%, #182839 53%, #374859 84%, #253549) padding-box,
+    linear-gradient(117deg, #89aec8, #e3f7ff 12%, #6492b0 28%, #263a51 65%, #937e74 86%, #ffdcb4)
+      border-box;
+  box-shadow:
+    inset 0 2px 2px #ddf5ff36,
+    inset 0 -3px 4px #05112499,
+    0 2px #122132,
+    0 4px #030913,
+    0 18px 35px -10px #000a,
+    0 0 42px #608eca26;
+}
+.tube:before,
+.tube:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  height: 2px;
+  border-radius: 50%;
+  top: -1px;
+  left: 6%;
+  width: 47%;
+  background: linear-gradient(90deg, transparent, #c4f4ff, transparent);
+  filter: drop-shadow(0 0 5px #4ed1ff);
+}
+.tube:after {
+  top: auto;
+  left: auto;
+  bottom: 0;
+  right: 6%;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, #ffddbe99, transparent);
+  filter: drop-shadow(0 0 6px #ffa86999);
+}
+.bezel {
+  border-radius: 14px;
+  padding: 3px;
+  background: linear-gradient(#030916, #090e17 70%, #16202e);
+  box-shadow:
+    0 -2px 3px #060912c9,
+    0 1px 1px #eefaff5e,
+    0 0 0 1px #06101e;
+}
+#signal {
+  overflow: hidden;
+  border-radius: 11px;
+  background: black;
+}
+.grille {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: clamp(21px, 2.3vw, 30px);
+  direction: ltr;
+}
+.grille i {
+  width: 23%;
+  height: 8px;
+  background: radial-gradient(circle, #030d17 1px, transparent 1.35px) center/4px 4px;
+  filter: drop-shadow(0 1px #ffffff21);
+  mask: linear-gradient(90deg, transparent, #000 18% 82%, transparent);
+}
+.grille b {
+  width: 20px;
+  height: 3px;
+  border-radius: 6px;
+  background: #bef0ff;
+  box-shadow:
+    0 -1px 2px #071720,
+    0 0 5px #76cfff,
+    0 0 12px #55baffab;
+}
+.strip {
+  margin: 22px 0 10px;
+  position: relative;
+  z-index: 4;
+}
+.picker {
+  position: relative;
+  min-width: 0;
+}
+#television #channel {
+  gap: 9px;
+  min-height: 44px;
+  border: 1px solid #83a7c05e;
+  background: linear-gradient(#243d56, #13253b);
+  box-shadow:
+    inset 0 1px #ffffff12,
+    0 3px 8px #0003;
+  padding: 0 15px;
+  border-radius: 24px;
+  color: #d4eeff;
+  font-size: 16px;
+  font-weight: 500;
+}
+#channel svg {
+  width: 16px;
+  transition: transform 0.18s;
+}
+#channel[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+#stations {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% + 7px);
+  width: min(315px, 90vw);
+  max-height: min(490px, 48dvh);
+  overflow: auto;
+  background: linear-gradient(135deg, #1b3149, #101e32);
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid #6a879f87;
+  box-shadow: 0 24px 48px #000a;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.category {
+  padding: 13px 13px 6px;
+  color: #9fc4d8;
+  font-size: 14px;
+}
+#television .choice {
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 13px;
+  border-radius: 12px;
+  color: #f3f7ff;
+  font-size: 17px;
+}
+.choice small {
+  font-size: 14px;
+  opacity: 0.8;
+}
+#television .choice:hover {
+  background: #ffffff0f;
+}
+#television .choice[aria-pressed='true'] {
+  background: linear-gradient(#c7eeff, #89c9ee);
+  color: #112940;
+  font-weight: 600;
+}
+@media (max-width: 460px) {
+  #television {
+    padding-inline: 12px;
+  }
+  #television #channel,
+  #television #sound {
+    font-size: 15px;
+    padding-inline: 11px;
+    gap: 6px;
+  }
+  .strip {
+    margin-top: 18px;
+  }
+  .tube {
+    --rail: 9px;
+  }
+  .bezel {
+    padding: 2px;
+  }
+  .grille i {
+    width: 26%;
+  }
+}
+@media (max-width: 360px) {
+  #television #channel,
+  #television #sound {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  #channel:before {
+    display: none;
+  }
+}
+#stations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: min(352px, calc(100vw - 24px));
+  max-height: min(405px, 74dvh);
+}
+#stations .category,
+#stations .choice:first-of-type {
+  grid-column: 1/-1;
+}
+#stations .category {
+  padding: 6px 9px 2px;
+}
+#television #stations .choice {
+  padding: 0 10px;
+  font-size: 16px;
+}
+#stations .choice small {
+  font-size: 13px;
+}
+@media (max-width: 360px) {
+  #television #stations .choice {
+    font-size: 15px;
+    padding: 0 6px;
+  }
+}
+#television .bar #theme {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+#television #theme svg {
+  width: 21px;
+  height: 21px;
+}
+body.light #television {
+  background:
+    radial-gradient(ellipse at 75% 0, #c7e6f8, transparent 65%), url(assets/weave.svg), #f5f8fb;
+  color: #132e47;
+}
+body.light #television .bar :is(button, a) {
+  border-color: #9db8cc;
+  background: #ffffff87;
+}
+body.light #television .bar b {
+  background: linear-gradient(135deg, #ffddb5, #ffafd5);
+}
+body.light #television .bar i {
+  background: repeating-linear-gradient(90deg, #26638b 0 3px, transparent 3px 6px);
+}
+body.light #television :is(.strip, #by, .row small, .row svg, #statusTV) {
+  color: #375873;
+}
+body.light #television :is(#channel, #sound) {
+  background: linear-gradient(#fff, #e1eef9);
+  color: #123756;
+  border: 1px solid #97b4cc;
+  box-shadow: 0 2px 5px #213d5514;
+}
+body.light #television .row {
+  border-color: #16395726;
+}
+body.light #television .remote {
+  color: #eef8ff;
+  box-shadow:
+    inset 0 1px #aecde1,
+    0 10px 24px #27456935;
+}
+body.light #television :is(.row, #tuneTitle, #theme, #lib, #tvlang):hover {
+  color: #145b8f;
+}
+body.light #television #stations {
+  background: #f6fbff;
+  border-color: #b9d3e6;
+  box-shadow: 0 12px 40px #122e4b40;
+}
+body.light #television #stations :is(.choice, .category) {
+  color: #193c59;
+}
+body.light #television #stations .choice:hover {
+  background: #d4ebfa;
+}
+body.light #television .tube {
+  box-shadow:
+    inset 0 2px 2px #ddf5ff36,
+    inset 0 -3px 4px #05112499,
+    0 3px #122132,
+    0 16px 25px -9px #21466488;
+}
+@media (max-width: 410px) {
+  #television .bar > div {
+    gap: 6px;
+  }
+  #television .bar :is(button, a) {
+    padding-inline: 10px;
+  }
+  .bar > strong {
+    gap: 5px;
+    font-size: 21px;
+  }
+}
+@media (max-width: 350px) {
+  #television .bar :is(button, a) {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  .bar > strong {
+    font-size: 18px;
+  }
+  .bar b {
+    font-size: 12px;
+  }
+}
+#deck .insignia {
+  text-decoration: none;
+}
+#television .bar #tvHome {
+  border: 0;
+  background: none;
+  padding: 0;
+  gap: 7px;
+}
+#tvHome strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font:
+    600 28px Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+#television #tvHome .brand-mark {
+  color: #efca81;
+  width: 40px;
+  height: 40px;
+}
+body.light #television #tvHome .brand-mark {
+  color: #90601c;
+}
+#television #tvHome svg {
+  width: 100%;
+  height: 100%;
+}
+#television .bar .dial-link,
+body.light #television .bar .dial-link {
+  background:
+    linear-gradient(#14122e, #181530) padding-box,
+    linear-gradient(125deg, #ffb285, #ff338e, #ba24ff) border-box;
+  border: 2px solid transparent;
+  color: white;
+  min-height: 44px;
+}
+#television .dial-link svg {
+  width: 28px;
+  height: 28px;
+}
+#television .include {
+  grid-column: 1/-1;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-bottom: 1px solid #8195ac44;
+  color: var(--text);
+  font-size: 16px;
+}
+.include:after {
+  content: '';
+  width: 38px;
+  height: 22px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 11px 50%, white 7px, transparent 8px), #66748a;
+}
+.include[aria-checked='true']:after {
+  background: radial-gradient(circle at 27px 50%, #142742 7px, transparent 8px), #aaebff;
+}
+#signal {
+  background-position: center;
+  background-size: cover;
+}
+#stations {
+  max-height: min(460px, 74dvh);
+}
+@media (max-width: 760px) {
+  #television .bar .dial-link {
+    width: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  #television .dial-link span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #tvHome strong {
+    font-size: 21px;
+    gap: 5px;
+  }
+  #television #tvHome .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 410px) {
+  #television .bar > div {
+    gap: 4px;
+  }
+  #television .bar #tvHome {
+    gap: 3px;
+  }
+  #television .bar :is(#lib, #tvlang) {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  #tvHome strong {
+    display: block;
+    text-align: start;
+    font-size: 16px;
+  }
+  #tvHome b {
+    font-size: 11px;
+  }
+  #television #tvHome .brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+  #television .bar :is(#lib, #tvlang) {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  #television {
+    padding-inline: 7px;
+  }
+}
+.menu-home{display:block;padding:12px;text-decoration:none;color:var(--text);border-radius:12px}
+#television .library-menu-panel{background:var(--panel);color:var(--text);direction:rtl}
+[dir=ltr] #television .library-menu-panel{direction:ltr}
+#television .library-menu-panel button,#television .menu-home{display:block;text-align:start;width:100%;padding:10px 12px;border-radius:10px}
+#television .library-menu summary{width:44px;min-width:44px;padding:10px}
+#television .library-menu summary span{display:none}
+#television .library-menu-panel .dial-link{width:100%;border-radius:15px}
+#television .library-menu-panel .dial-link span{position:static;clip-path:none;width:auto;height:auto}
