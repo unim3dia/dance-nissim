@@ -137,8 +137,33 @@
     idx = -1;
     draw();
   }
+  // Only warm the starting neighborhood. Never fetch videos or follow every tick.
+  const warmFrames = new Map();
+  const start = pos;
+  const frameURL = (g) => 'https://i.ytimg.com/vi/' + encodeURIComponent(g.main.id) + '/hq2.jpg';
+  function warm(radius) {
+    const connection = navigator.connection;
+    if (connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType)) return;
+    if (document.hidden) return;
+    for (const offset of [0, -1, 1, -2, 2]) {
+      if (Math.abs(offset) > radius) continue;
+      const g = list[mod(start + offset)];
+      if (warmFrames.has(g) || (active && g === list[idx])) continue;
+      const image = new Image();
+      image.fetchPriority = 'low';
+      image.decoding = 'async';
+      image.src = frameURL(g);
+      warmFrames.set(g, image);
+    }
+  }
+  window.addEventListener('load', () => {
+    const prepare = () => warm(active ? 2 : 1);
+    if ('requestIdleCallback' in window) window.requestIdleCallback(prepare, { timeout: 1500 });
+    else setTimeout(prepare, 350);
+  }, { once: true });
+
   function renderFrame(g) {
-    const img = new Image();
+    const img = warmFrames.get(g) || new Image();
     img.alt = '';
     img.draggable = false;
     img.onload = () => {
@@ -162,7 +187,11 @@
       if (!img.src.includes('default')) img.src = img.src.replace('hq2', 'hqdefault');
       else if (list[idx] === g) win.replaceChildren();
     };
-    img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(g.main.id) + '/hq2.jpg';
+    if (!img.src) img.src = frameURL(g);
+    else if (img.complete) {
+      if (img.naturalWidth) img.onload();
+      else img.onerror();
+    }
   }
   function draw() {
     q('.rotor').style.transform = q('.marker').style.transform = 'rotate(' + pos * 32 + 'deg)';
@@ -198,11 +227,13 @@
     }
     win.classList.add('waiting');
     clearTimeout(load);
+    const ready = warmFrames.get(g)?.naturalWidth;
+    if (ready) renderFrame(g);
     // Skip intermediate thumbnails while the dial is moving.
     load = setTimeout(
       () => {
         remember(g);
-        renderFrame(g);
+        if (!ready) renderFrame(g);
       },
       win.childNodes.length ? 145 : 0,
     );
@@ -367,6 +398,7 @@
       $('libraryMenu').open = false;
       window.scrollTo({ top: 0, behavior: 'instant' });
       local();
+      warm(2);
       glow();
       disc.focus({ preventScroll: true });
     } else if (leaving) {
