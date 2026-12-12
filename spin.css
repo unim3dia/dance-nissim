@@ -1,0 +1,566 @@
+html:has(.spinning) {
+  background: #040b17;
+  scroll-behavior: auto;
+}
+body.spinning {
+  background: #040b17;
+}
+body.spinning > :is(header, main, footer, .skip),
+body.spinning:before {
+  display: none;
+}
+#deck {
+  --grain: url(assets/weave.svg);
+  --size: min(83vw, 42dvh, 452px);
+  --blue: #b1e6ff;
+  --tint: 202;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 85% 58% at 50% 31%, hsl(var(--tint) 72% 25%/0.72), transparent 79%),
+    radial-gradient(ellipse 55% 22% at 50% 100%, #102c47, transparent),
+    linear-gradient(#081527, #030a16 85%);
+  color: #fbfaff;
+  min-height: 100dvh;
+  font:
+    16px/1.4 Heebo,
+    Arial,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#deck:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  opacity: 0.45;
+  z-index: -1;
+}
+#deck button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  padding: 0;
+  gap: 8px;
+  border: 0;
+  background: none;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  font: inherit;
+}
+#deck button:active {
+  scale: 0.96;
+}
+#deck svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#deck .console {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 540px);
+  min-height: min(100dvh, 1100px);
+  padding: max(10px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
+  gap: 8px;
+}
+#deck .rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 5%;
+}
+#deck .rail button {
+  font-size: 15px;
+  color: #d5ecff;
+  border-radius: 20px;
+}
+#deck .rail svg {
+  width: 19px;
+  height: 19px;
+}
+#deck .insignia {
+  font:
+    600 clamp(19px, 5.5vw, 25px) 'Frank Ruhl Libre',
+    Georgia,
+    serif;
+  color: #fff5df;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#deck .insignia svg {
+  color: #edcd8c;
+  width: 31px;
+  height: 31px;
+}
+#deck .rail > *:first-child,
+#deck .rail > *:last-child {
+  width: 23%;
+}
+#deck .rail > *:first-child {
+  justify-content: start;
+}
+#deck .rail > *:last-child {
+  justify-content: end;
+}
+#deck canvas {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#deck .turntable {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin: 8px 0 4px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+  box-shadow:
+    0 30px 42px -16px #000c,
+    0 0 38px #69c7ff44,
+    0 -3px 15px #bbecff4d;
+  direction: ltr;
+  background: conic-gradient(
+    from -40deg,
+    #e4f6ff,
+    #537eaa 9%,
+    #092444 21%,
+    #92bfe2 31%,
+    #294766 44%,
+    #8198bc 57%,
+    #172337 70%,
+    #476681 95%,
+    #e4f6ff
+  );
+}
+#deck .turntable:active {
+  cursor: grabbing;
+  scale: 1;
+}
+.turntable > * {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.platter {
+  inset: 2px;
+  background:
+    repeating-radial-gradient(circle, #ffffff11 0px, #0004 1px, #0000 2px, #76bfff14 2.8px),
+    conic-gradient(
+      from -35deg,
+      #527694,
+      #111f33 9%,
+      #030915 16%,
+      #243854 25%,
+      #030715 36%,
+      #0d192a 44%,
+      #3d6083 53%,
+      #0b1628 62%,
+      #020612 72%,
+      #15243b 84%,
+      #030917 91%,
+      #527694
+    );
+  box-shadow:
+    inset 0 0 0 4px #060f1c,
+    inset 0 0 0 5px #dbeeff40,
+    inset 0 0 15px #000;
+}
+.rotor {
+  inset: 2.2%;
+  background: repeating-conic-gradient(#b1ddff9c 0 0.35deg, transparent 0.45deg 2deg);
+  mask: radial-gradient(closest-side, transparent 96%, #000 96.5%);
+  will-change: transform;
+}
+.marker {
+  inset: 4%;
+  background: conic-gradient(
+    transparent 0 65%,
+    #9ddfff 74%,
+    transparent 75%,
+    transparent 88%,
+    #e4c689 88% 88.5%,
+    transparent 88.5%
+  );
+  mask: radial-gradient(closest-side, transparent 94%, black 94% 96%, transparent 97%);
+}
+#deck .window {
+  inset: 13%;
+  overflow: hidden;
+  background: #132031;
+  box-shadow:
+    0 0 0 2px #000,
+    0 0 0 3px #a7cfe799,
+    0 0 0 7px #041024,
+    0 0 0 8px #89b3d070;
+}
+.window img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.06);
+}
+.window:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    linear-gradient(140deg, #deefff33, transparent 42%),
+    radial-gradient(closest-side, transparent 62%, #06101d45 94%, #0006);
+  box-shadow: inset 0 2px 6px #0009;
+}
+#deck .caption {
+  text-align: center;
+  padding: 0 14px;
+  max-width: 100%;
+}
+#deck h1 {
+  font:
+    600 clamp(33px, 5.1dvh, 52px) / 1.12 'Frank Ruhl Libre',
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#deck h1.long {
+  font-size: clamp(26px, 3.8dvh, 38px);
+}
+#deck .credits {
+  font-size: clamp(17px, 2.35dvh, 23px);
+  color: #b8cfde;
+  margin-top: 6px;
+}
+#deck .tuner {
+  width: 100%;
+  direction: ltr;
+  text-align: center;
+  position: relative;
+  touch-action: none;
+  cursor: ew-resize;
+  padding: 4px 0;
+}
+#deck .era {
+  font:
+    500 26px/1.15 Georgia,
+    serif;
+  letter-spacing: 0.07em;
+  color: #c3ecff;
+  text-shadow: 0 0 18px #56bdffb8;
+  display: block;
+}
+.scale {
+  height: 61px;
+  position: relative;
+  overflow: hidden;
+  mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent);
+}
+.scale:after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: calc(50% - 1px);
+  height: 29px;
+  width: 2px;
+  background: #b8efff;
+  box-shadow:
+    0 0 7px #60d8ff,
+    0 0 14px #53c7ff;
+}
+.scale span {
+  position: absolute;
+  top: 14px;
+  width: 1px;
+  height: 10px;
+  background: #7ba7c7aa;
+}
+.scale span.major {
+  height: 19px;
+  top: 10px;
+  background: #d2eaff;
+}
+.scale b {
+  position: absolute;
+  top: 25px;
+  left: 0;
+  transform: translateX(-50%);
+  color: #a7bfd8;
+  font:
+    500 14px Heebo,
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+#deck .transport {
+  width: 92%;
+  max-width: 415px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  direction: ltr;
+}
+#deck .transport button {
+  width: 48px;
+  height: 48px;
+  color: #accce5;
+}
+#deck .transport .step svg {
+  width: 30px;
+  height: 30px;
+  fill: #dfedfa;
+  stroke: none;
+}
+#deck .transport .go {
+  width: clamp(70px, 10dvh, 94px);
+  height: clamp(70px, 10dvh, 94px);
+  background: linear-gradient(#effcff, #b3e8ff 39%, #79c1e9 95%);
+  box-shadow:
+    inset 0 2px 2px white,
+    inset 0 -3px 4px #306c9b66,
+    0 3px #4981a4,
+    0 6px 0 4px #040d19,
+    0 4px 0 6px #7096b888,
+    0 10px 26px #000c,
+    0 0 37px #7dd3ff52;
+  color: #102b47;
+}
+#deck .go svg {
+  fill: currentColor;
+  stroke: none;
+  width: 43%;
+  height: 43%;
+  margin-left: 5%;
+}
+#deck .transport .favorite[aria-pressed='true'] {
+  color: #9de8ff;
+}
+#deck .tip {
+  font-size: 15px;
+  color: #a3bfda;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 26px;
+  margin: 6px 0;
+}
+#deck .tip svg {
+  width: 22px;
+}
+@media (max-height: 730px) {
+  #deck {
+    --grain: url(assets/weave.svg);
+    --size: min(72vw, 38dvh);
+  }
+  #deck .console {
+    gap: 5px;
+  }
+  #deck .tip {
+    margin: 3px;
+  }
+  #deck h1 {
+    font-size: 30px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #deck .console {
+    display: grid;
+    width: 96%;
+    max-width: 840px;
+    grid-template-columns: 42% 58%;
+    justify-items: center;
+  }
+  #deck .rail {
+    grid-column: 1/-1;
+  }
+  #deck .turntable {
+    grid-row: 2/6;
+    width: min(36vw, 67dvh);
+    height: min(36vw, 67dvh);
+  }
+  #deck .tip {
+    display: none;
+  }
+}
+#deck .turntable:after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent 5%,
+    #abe3ffa6 12%,
+    #fff 13%,
+    transparent 15% 63%,
+    #f9deab 66%,
+    transparent 69%
+  );
+  mask: radial-gradient(closest-side, transparent 97%, black 98%, transparent 100%);
+  animation: trace 14s linear infinite;
+}
+@keyframes trace {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#deck .window:empty {
+  background: linear-gradient(125deg, #0c1c34, #244b69, #0c1c34);
+  background-size: 220%;
+  animation: sheen 1.4s ease-in-out alternate infinite;
+}
+@keyframes sheen {
+  to {
+    background-position: 100%;
+  }
+}
+#deck .window.waiting img {
+  opacity: 0.45;
+  transition: opacity 0.18s;
+}
+@media (max-width: 360px) {
+  #deck .rail {
+    padding: 0 3%;
+  }
+  #deck .insignia {
+    font-size: 18px;
+    gap: 3px;
+  }
+  #deck .rail button {
+    gap: 4px;
+    font-size: 14px;
+  }
+  #deck .insignia svg {
+    width: 23px;
+  }
+}
+@media (max-height: 620px) and (orientation: portrait) {
+  #deck .console {
+    padding: 3px 0 6px;
+    gap: 2px;
+  }
+  #deck .era {
+    font-size: 21px;
+  }
+  #deck .tip {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #deck .turntable:after {
+    animation: none;
+  }
+}
+.yt-direct {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border-radius: 14px;
+  padding: 11px 14px;
+  color: white;
+  background: #06152ced;
+  font-size: 16px;
+  z-index: 3;
+}
+.dial-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 16px;
+  border-radius: 15px;
+  background: linear-gradient(#e4f8ff, #b6e7ff 45%, #85c7eb);
+  box-shadow:
+    inset 0 1px #fff,
+    inset 0 -2px 3px #15588835,
+    0 3px 8px #0002;
+  color: #0b2b46;
+  font:
+    600 17px Heebo,
+    sans-serif;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.dial-link:hover {
+  color: #001933;
+  filter: brightness(1.06);
+}
+.dial-link svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.library-menu-panel .dial-link {
+  width: 100%;
+  margin-bottom: 8px;
+}
+@media (max-width: 760px) {
+  .header-tools > .dial-link {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .header-tools > .dial-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 429px) {
+  .site-header .brand-mark {
+    display: none;
+  }
+  .site-header .brand strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 379px) {
+  .site-header .brand strong {
+    white-space: normal;
+    line-height: 1.1;
+  }
+  .site-header .header-tools {
+    gap: 2px;
+  }
+}
+@media (max-width: 340px) {
+  .site-header .brand-mark {
+    display: flex;
+    width: 29px;
+  }
+  .site-header .brand-wordmark {
+    display: none;
+  }
+}

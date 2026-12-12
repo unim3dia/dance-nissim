@@ -19,9 +19,14 @@ function danceVideo(host){
   let api=null,ready=false,starting=false,disposed=false,wantsPlay=false,group,record,problem='';
   const surface=element('div','video-surface'),poster=element('button','video-poster'),mark=element('span','video-poster-play'),message=element('span','video-poster-message');
   poster.type='button';mark.append(icon('play'));message.setAttribute('role','status');
-  host.replaceChildren(surface,poster);
+  const direct=element('a','yt-direct');
+  direct.target='_blank';direct.rel='noopener noreferrer';direct.hidden=true;
+  host.replaceChildren(surface,poster,direct);
   function localize(){
     if(!record)return;
+    direct.hidden=problem!=='error'&&problem!=='network';
+    direct.href='https://www.youtube.com/watch?v='+encodeURIComponent(record.id);
+    direct.textContent=t('פתיחה ביוטיוב ↗','Open on YouTube ↗');
     const label=t('נגינת הריקוד: ','Play dance: ')+title(group);
     poster.setAttribute('aria-label',label);poster.title=label;
     message.textContent=problem==='blocked'?t('לחצו על ▶ כדי להתחיל','Tap ▶ to start playback'):problem==='error'?t('הסרטון אינו זמין כאן. נסו הקלטה אחרת או את הריקוד הבא.','This recording is unavailable here. Try another recording or the next dance.'):problem==='network'?t('לא ניתן להתחבר ליוטיוב. לחצו כדי לנסות שוב.','Could not connect to YouTube. Tap to try again.'):'';
@@ -33,7 +38,7 @@ function danceVideo(host){
   function showPlayer(state='loading'){
     host.dataset.playback=state;poster.hidden=true;surface.hidden=false;problem='';localize();
   }
-  function currentEvent(event){const id=event.target.getVideoData?.().video_id;return !id||id===record?.id}
+  function currentEvent(event){const id=event.target.getVideoData?.()?.video_id;return !id||id===record?.id}
   function play(){
     if(disposed||!record)return;
     wantsPlay=true;

@@ -1,0 +1,385 @@
+(() => {
+  const year = (g) => g.records.find((r) => r.year)?.year || 0;
+  const list = dances
+    .slice()
+    .sort((a, b) => (year(a) || 9999) - (year(b) || 9999) || b.main.vn - a.main.vn);
+  const years = [...new Set(list.map(year))],
+    first = years.map((y) => list.findIndex((g) => year(g) === y));
+  const mod = (n) => ((n % list.length) + list.length) % list.length;
+  const lastTrack = read('dial-track', 'Op5pZzQyHGU');
+  const previous = read('dial-seen', []);
+  const seen = new Set(Array.isArray(previous) ? previous : []);
+  function remember(g) {
+    const id = g.main.id;
+    if (!seen.has(id)) {
+      seen.add(id);
+      write('dial-seen', [...seen]);
+    }
+    write('dial-track', id);
+  }
+  function shuffleIndex() {
+    // A pass includes the current dance and every selection that settled.
+    remember(list[idx]);
+    let remaining = list.filter((g) => !seen.has(g.main.id));
+    if (!remaining.length) {
+      seen.clear();
+      remaining = list.filter((g) => g !== list[idx]);
+    }
+    const next = remaining[Math.floor(Math.random() * remaining.length)] || list[idx];
+    remember(next);
+    return list.indexOf(next);
+  }
+  let pos = Math.max(
+      0,
+      list.findIndex((g) => g.main.id === lastTrack),
+    ),
+    idx = -1,
+    frame = 0,
+    load = 0,
+    opened = false,
+    active = false;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const deck = element('section');
+  deck.id = 'deck';
+  deck.hidden = true;
+  document.body.prepend(deck);
+  const svg = (d) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
+  deck.innerHTML = `<canvas aria-hidden="true"></canvas><div class="console">
+<div class="rail"><button id="browse">${svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}<span></span></button><div class="insignia"></div><button id="deckLanguage"></button></div>
+<div class="turntable" role="slider" tabindex="0" aria-valuemin="1"><div class="platter"></div><div class="rotor"></div><div class="marker"></div><div class="window"></div></div>
+<div class="caption" aria-live="polite"><h1></h1><div class="credits"></div></div>
+<div class="tuner" role="slider" tabindex="0" aria-valuemin="1"><span class="era"></span><div class="scale"></div></div>
+<div class="transport"><button id="mix">${svg('M3 6h3q2 0 4 3l4 6q2 3 4 3h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3')}</button>
+<button class="step" id="back">${svg('M4 5h3v14H4zM20 4 7 12l13 8z')}</button>
+<button class="go">${svg('M6 3.3Q6 2 7.5 2.8L21 11q1.5 1 0 2L7.5 21.2Q6 22 6 20.7Z')}</button>
+<button class="step" id="ahead">${svg('M17 5h3v14h-3zM4 4l13 8-13 8z')}</button><div id="saveSlot"></div></div>
+<div class="tip">${svg('M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4')}<span></span></div></div>`;
+  const q = (s) => deck.querySelector(s),
+    disc = q('.turntable'),
+    tuner = q('.tuner'),
+    scale = q('.scale'),
+    win = q('.window');
+
+  const canvas = q('canvas'),
+    ctx = canvas.getContext('2d');
+  function glow() {
+    if (!active) return;
+    const w = deck.clientWidth,
+      h = deck.clientHeight,
+      r = disc.getBoundingClientRect(),
+      b = deck.getBoundingClientRect(),
+      cx = r.left - b.left + r.width / 2,
+      cy = r.top - b.top + r.height / 2,
+      R = r.width / 2;
+    const d = Math.min(devicePixelRatio, 2);
+    if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+      canvas.width = w * d;
+      canvas.height = h * d;
+    }
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      const c = ['104,203,255', '121,158,255', '247,193,123'][i],
+        a = pos * 0.19 + i * 1.85;
+      for (let j = 0; j < 24; j++) {
+        const f = j / 24,
+          y = cy + R * (0.8 - f * 0.52),
+          s = Math.sin(a) * R * 0.45;
+        ctx.beginPath();
+        ctx.moveTo(cx - R * 4, cy + R * Math.cos(a) * 2);
+        ctx.bezierCurveTo(cx - R * 1.4, cy - R * 1.7 + s + f * R, cx - R * 1.2, y + s, cx, y);
+        ctx.bezierCurveTo(
+          cx + R * 1.42,
+          y - s,
+          cx + R * 1.24,
+          cy - R * 1.5 + f * R - s,
+          cx + R * 4,
+          cy + R * Math.sin(a) * 2,
+        );
+        ctx.lineWidth = j === 0 ? 1 : 0.55;
+        ctx.strokeStyle = 'rgba(' + c + ',' + (j === 0 ? 0.65 : 0.18 * (1 - f)) + ')';
+        ctx.stroke();
+      }
+    }
+    for (let k = 1; k < 145; k++) {
+      const a = k * 23.9 + pos * 0.003,
+        l = R * (1.04 + ((k * 61) % 97) / 68);
+      ctx.fillStyle = 'rgba(190,223,255,' + (0.11 + (k % 9) * 0.05) + ')';
+      ctx.beginPath();
+      ctx.arc(cx + l * Math.cos(a), cy + l * Math.sin(a) * 0.69, 0.45 + (k % 5) * 0.17, 0, 7);
+      ctx.fill();
+    }
+  }
+  new ResizeObserver(glow).observe(deck);
+  function local() {
+    q('#browse span').textContent = t('ספרייה', 'Library');
+    q('#deckLanguage').textContent = t('English', 'עברית');
+    q('.insignia').replaceChildren(
+      document.querySelector('.brand-mark svg').cloneNode(true),
+      t('ריקודי עם ניסים', 'Dance Nissim'),
+    );
+    q('.tip span').textContent = t(
+      'סובבו את התקליט או החליקו בין השנים',
+      'Spin the record or slide through the years',
+    );
+    deck.setAttribute('aria-label', t('חוגת הריקודים', 'Dance Dial'));
+    for (const [el, label, max] of [
+      [disc, t('בחירת ריקוד', 'Select dance'), list.length],
+      [tuner, t('שנת הריקוד', 'Dance year'), years.length],
+      [q('#mix'), t('ריקוד אקראי', 'Random dance')],
+      [q('#ahead'), t('הריקוד הבא', 'Next dance')],
+      [q('#back'), t('הריקוד הקודם', 'Previous dance')],
+    ]) {
+      el.setAttribute('aria-label', label);
+      if (max) el.setAttribute('aria-valuemax', max);
+    }
+    idx = -1;
+    draw();
+  }
+  function renderFrame(g) {
+    const img = new Image();
+    img.alt = '';
+    img.draggable = false;
+    img.onload = () => {
+      if (list[idx] !== g) return;
+      if (img.naturalWidth < 300 && !img.src.includes('default')) {
+        img.src = img.src.replace('hq2', 'hqdefault');
+        return;
+      }
+      win.classList.remove('waiting');
+      win.replaceChildren(img);
+      if (!reduce.matches)
+        img.animate(
+          [
+            { opacity: 0.6, transform: 'scale(1.09)' },
+            { opacity: 1, transform: 'scale(1)' },
+          ],
+          { duration: 280 },
+        );
+    };
+    img.onerror = () => {
+      if (!img.src.includes('default')) img.src = img.src.replace('hq2', 'hqdefault');
+      else if (list[idx] === g) win.replaceChildren();
+    };
+    img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(g.main.id) + '/hq2.jpg';
+  }
+  function draw() {
+    q('.rotor').style.transform = q('.marker').style.transform = 'rotate(' + pos * 32 + 'deg)';
+    glow();
+    const n = mod(Math.round(pos));
+    if (idx === n) return;
+    idx = n;
+    const g = list[idx],
+      y = year(g),
+      yi = years.indexOf(y),
+      label = y || t('ללא שנה', 'Undated');
+    q('h1').textContent = title(g);
+    q('h1').classList.toggle('long', title(g).length > 20);
+    q('.credits').textContent = [name(g.main), shape(g.main)].filter(Boolean).join('  ·  ');
+    q('.era').textContent = label;
+    disc.setAttribute('aria-valuenow', idx + 1);
+    disc.setAttribute('aria-valuetext', title(g));
+    tuner.setAttribute('aria-valuenow', yi + 1);
+    tuner.setAttribute('aria-valuetext', label);
+    q('.go').setAttribute('aria-label', t('צפייה בריקוד ', 'Play ') + title(g));
+    const had = q('#saveSlot').contains(document.activeElement);
+    q('#saveSlot').replaceChildren(favorite(g));
+    if (had) q('.favorite').focus({ preventScroll: true });
+    deck.style.setProperty('--tint', 200 + Math.round(14 * Math.sin(idx * 0.42)));
+    scale.replaceChildren();
+    for (let i = -13; i <= 13; i++) {
+      const yr = (y || 2030) + i;
+      if (yr < years[0] || yr > 2030) continue;
+      const tick = element('span', yr % 5 === 0 ? 'major' : '');
+      tick.style.left = 50 + i * 4.5 + '%';
+      if (yr % 5 === 0) tick.append(element('b', '', yr > 2025 ? '?' : yr));
+      scale.append(tick);
+    }
+    win.classList.add('waiting');
+    clearTimeout(load);
+    // Skip intermediate thumbnails while the dial is moving.
+    load = setTimeout(
+      () => {
+        remember(g);
+        renderFrame(g);
+      },
+      win.childNodes.length ? 145 : 0,
+    );
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+  }
+  function move(dest) {
+    stop();
+    const from = pos,
+      start = performance.now(),
+      duration = reduce.matches ? 0 : Math.min(850, 270 + Math.abs(dest - pos) * 32);
+    function step(now) {
+      const f = duration ? Math.max(0, Math.min(1, (now - start) / duration)) : 1;
+      pos = from + (dest - from) * (1 - (1 - f) ** 3);
+      draw();
+      if (f < 1) frame = requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
+  }
+  function jumpYear(yr) {
+    stop();
+    const k = years.reduce(
+      (a, v, i) => (Math.abs((v || 2030) - yr) < Math.abs((years[a] || 2030) - yr) ? i : a),
+      0,
+    );
+    if (year(list[idx]) !== years[k]) {
+      pos = first[k];
+      draw();
+    }
+  }
+  function play() {
+    stop();
+    pos = idx;
+    draw();
+    remember(list[idx]);
+    opened = true;
+    navigationKeys = list.map((g) => g.key);
+    openDance(list[idx], true);
+  }
+  function drag(el, isYear) {
+    let state;
+    el.onpointerdown = (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      stop();
+      const rect = el.getBoundingClientRect(),
+        cx = rect.left + rect.width / 2,
+        cy = rect.top + rect.height / 2;
+      state = {
+        x: e.clientX,
+        y: e.clientY,
+        cx,
+        cy,
+        width: rect.width,
+        base: year(list[idx]) || 2030,
+        prev: pos,
+        v: 0,
+        time: e.timeStamp,
+        start: pos,
+        dist: 0,
+        angle: Math.atan2(e.clientY - cy, e.clientX - cx),
+        outer: Math.hypot(e.clientX - cx, e.clientY - cy) > rect.width * 0.31,
+      };
+      el.setPointerCapture(e.pointerId);
+    };
+    el.onpointermove = (e) => {
+      const s = state;
+      if (!s || !e.isPrimary) return;
+      const dx = e.clientX - s.x,
+        dy = e.clientY - s.y;
+      s.dist = Math.max(s.dist, Math.hypot(dx, dy));
+      if (s.dist < 5) return;
+      if (isYear) {
+        jumpYear(s.base - dx / (s.width * 0.045));
+        return;
+      }
+      if (s.outer) {
+        const angle = Math.atan2(e.clientY - s.cy, e.clientX - s.cx),
+          da = angle - s.angle;
+        pos += (Math.atan2(Math.sin(da), Math.cos(da)) * 180) / Math.PI / 32;
+        s.angle = angle;
+      } else pos = s.start - dx / 56;
+      s.v = 0.45 * s.v + (0.55 * (pos - s.prev)) / Math.max(7, e.timeStamp - s.time);
+      s.prev = pos;
+      s.time = e.timeStamp;
+      draw();
+    };
+    el.onpointerup = (e) => {
+      if (!state || !e.isPrimary) return;
+      const s = state;
+      state = null;
+      if (isYear) {
+        if (s.dist < 5) jumpYear(s.base + (e.clientX - s.cx) / (s.width * 0.045));
+        return;
+      }
+      if (s.dist < 5) return play();
+      move(
+        Math.round(
+          pos +
+            (reduce.matches || e.timeStamp - s.time > 90 ? 0 : Math.max(-18, Math.min(18, s.v * 145))),
+        ),
+      );
+    };
+    el.onpointercancel = () => {
+      state = null;
+      move(Math.round(pos));
+    };
+    el.onkeydown = (e) => {
+      let d = ['ArrowRight', 'ArrowUp'].includes(e.key)
+        ? 1
+        : ['ArrowLeft', 'ArrowDown'].includes(e.key)
+          ? -1
+          : 0;
+      if (d) {
+        e.preventDefault();
+        if (isYear) {
+          stop();
+          pos = first[Math.max(0, Math.min(years.length - 1, years.indexOf(year(list[idx])) + d))];
+          draw();
+        } else move(Math.round(pos) + d);
+      }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        play();
+      }
+    };
+  }
+  drag(disc, false);
+  drag(tuner, true);
+  q('.go').onclick = play;
+  q('#ahead').onclick = () => move(Math.round(pos) + 1);
+  q('#back').onclick = () => move(Math.round(pos) - 1);
+  q('#mix').onclick = () => {
+    stop();
+    pos = shuffleIndex();
+    draw();
+    if (!reduce.matches)
+      disc.animate([{ transform: 'scale(.92)' }, { transform: 'scale(1)' }], { duration: 320 });
+  };
+  q('#deckLanguage').onclick = changeLanguage;
+  document.addEventListener('nissim-language-change', () => {
+    if (active) local();
+  });
+  $('danceDialog').addEventListener('close', () => {
+    if (!opened) return;
+    opened = false;
+    if (!active) return;
+    const n = list.findIndex((g) => g.key === recent[0]);
+    if (n >= 0) {
+      pos = n;
+      idx = -1;
+      draw();
+    }
+  });
+  function route() {
+    const leaving = active;
+    active = location.hash === '#dial';
+    deck.hidden = !active;
+    document.body.classList.toggle('spinning', active);
+    stop();
+    if (active) {
+      $('libraryMenu').open = false;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      local();
+      glow();
+      disc.focus({ preventScroll: true });
+    } else if (leaving) {
+      if (opened) $('danceDialog').close();
+      clearTimeout(load);
+      if (location.hash === '#collection') {
+        $('collection').scrollIntoView({ behavior: 'instant' });
+        document.querySelector('#collection h2').tabIndex = -1;
+        document.querySelector('#collection h2').focus({ preventScroll: true });
+      } else document.querySelector('.dial-link').focus({ preventScroll: true });
+    }
+  }
+  q('#browse').onclick = () => (location.hash = 'collection');
+  addEventListener('hashchange', route);
+  route();
+})();
