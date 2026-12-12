@@ -123,7 +123,7 @@
       'סובבו את התקליט או החליקו בין השנים',
       'Spin the record or slide through the years',
     );
-    deck.setAttribute('aria-label', t('חוגת הריקודים', 'Dance Dial'));
+    deck.setAttribute('aria-label', t('מכונת הריקודים', 'Dance Machine'));
     for (const [el, label, max] of [
       [disc, t('בחירת ריקוד', 'Select dance'), list.length],
       [tuner, t('שנת הריקוד', 'Dance year'), years.length],
