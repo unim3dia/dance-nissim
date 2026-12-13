@@ -773,3 +773,23 @@ body.light #television .bar .dial-link {
  #television .feature{margin-bottom:12px}
  #television #lineup .row:nth-child(n+5){content-visibility:auto;contain-intrinsic-size:auto 115px}
 }
+#television #tuneTitle{width:100%;text-align:center;justify-content:center;text-wrap:balance}
+#television #by{text-align:center}
+body .library-menu-panel{display:grid;gap:8px}
+body .library-menu-panel #tabs{gap:8px}
+body .library-menu-panel :is(.menu-home,.dial-link,#tabs button),
+#television .library-menu-panel :is(.menu-home,.dial-link,#tabs button){
+ display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;
+ margin:0;padding:10px 12px;text-align:center;border-radius:15px;border:1px solid #809ab74f;
+ background:linear-gradient(145deg,#293d55,#18283f);color:#eef5ff;
+ box-shadow:inset 0 1px #ffffff15,0 2px 4px #0002;font:500 16px/1.35 Heebo,sans-serif;text-decoration:none;white-space:normal
+}
+body.light .library-menu-panel :is(.menu-home,.dial-link,#tabs button){
+ background:linear-gradient(#fff,#e5eff8);border-color:#9ab5c973;color:#17364e;box-shadow:inset 0 1px #fff,0 2px 4px #16395416
+}
+body .library-menu-panel :is(.menu-home,.dial-link,#tabs button):hover,
+#television .library-menu-panel :is(.menu-home,.dial-link,#tabs button):hover{filter:brightness(1.09);border-color:var(--accent)}
+body .library-menu-panel #tabs button[aria-pressed=true]{border-color:var(--accent)}
+body .library-menu-panel .dial-link svg{width:23px;height:23px;flex-shrink:0}
+body .library-menu-panel :is(.menu-home,.dial-link,#tabs button),
+#television .library-menu-panel :is(.menu-home,.dial-link,#tabs button){min-height:50px}
