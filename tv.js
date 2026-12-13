@@ -164,7 +164,7 @@
   tv.hidden = true;
   document.body.prepend(tv);
   const svg = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
-  tv.innerHTML = `<div class="bar"><a id="tvHome" href="#tv" dir="ltr"><strong>Dance <b>TV</b></strong></a><div><button id="tvlang"></button><a href="#collection" id="lib"></a></div></div>
+  tv.innerHTML = `<div class="bar"><a id="tvHome" href="#tv" dir="ltr"><strong>Nissim <b>TV</b></strong></a><div><button id="tvlang"></button><a href="#collection" id="lib"></a></div></div>
 <div class="program"><div class="feature"><div class="tube" data-frame="midnight-alloy"><div class="bezel"><div id="signal"></div></div><div class="grille" aria-hidden="true"><i></i><b></b><i></i></div></div>
 <div class="strip"><div class="picker"><button id="channel" aria-expanded="false" aria-controls="stations"><span></span>${svg('M6 9l6 6 6-6')}</button><div id="stations" hidden></div></div><button id="sound"></button></div>
 <button id="tuneTitle"></button><div id="by"></div>
@@ -315,6 +315,30 @@
       get('channel').focus();
     }
   });
+  const warmImages = new Map();
+  let warmJob;
+  function warmNeighbors() {
+    clearTimeout(warmJob);
+    warmJob = setTimeout(() => {
+      if (!active || navigator.connection?.saveData) return;
+      const keep = new Set();
+      for (const offset of [-1, 0, 1]) {
+        const g = series[mod(at + offset)];
+        const v = g.air || featuredRecordings(g)[0];
+        const url = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg';
+        keep.add(url);
+        if (!warmImages.has(url)) {
+          const img = new Image();
+          img.fetchPriority = 'low';
+          img.decoding = 'async';
+          img.src = url;
+          img.decode?.().catch(() => {});
+          warmImages.set(url, img);
+        }
+      }
+      for (const url of warmImages.keys()) if (!keep.has(url)) warmImages.delete(url);
+    }, 180);
+  }
   function select(n) {
     if (!active) return;
     if (n >= series.length && station >= 6) {
@@ -326,10 +350,12 @@
     paused = false;
     started = false;
     display();
+    warmNeighbors();
     clearTimeout(timeout);
     const id = record().id;
     get('signal').style.backgroundImage =
       'url(https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg)';
+    get('signal').classList.add('tuning');
     get('statusTV').textContent = t('טוען…', 'Tuning in…');
     if (!ready) return;
     player.getIframe().title = title(here());
@@ -387,6 +413,7 @@
                   player.pauseVideo();
                   return;
                 }
+                get('signal').classList.remove('tuning');
                 started = true;
                 paused = false;
                 failed = 0;
@@ -404,6 +431,7 @@
               if (valid()) skip();
             },
             onAutoplayBlocked: () => {
+              get('signal').classList.remove('tuning');
               if (valid()) {
                 paused = true;
                 controls();
@@ -422,6 +450,7 @@
       });
   }
   function leave() {
+    clearTimeout(warmJob);
     if (opened) $('danceDialog').close();
     active = false;
     serial++;
@@ -469,6 +498,7 @@
     if (shuffled) randomize(next);
     else next.sort((a, b) => original.indexOf(a) - original.indexOf(b));
     series.splice(at + 1, next.length, ...next);
+    warmNeighbors();
     display();
     get('statusTV').textContent = shuffled
       ? t('המשך בסדר אקראי', 'Up next shuffled')
@@ -489,7 +519,7 @@
       display();
     }
   });
-  const back = element('a', 'backTV', 'Dance TV');
+  const back = element('a', 'backTV', 'Nissim TV');
   back.href = '#tv';
   document.querySelector('.section-heading').append(back);
   const themeButton = $('theme');

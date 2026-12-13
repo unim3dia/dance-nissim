@@ -793,3 +793,7 @@ body .library-menu-panel #tabs button[aria-pressed=true]{border-color:var(--acce
 body .library-menu-panel .dial-link svg{width:23px;height:23px;flex-shrink:0}
 body .library-menu-panel :is(.menu-home,.dial-link,#tabs button),
 #television .library-menu-panel :is(.menu-home,.dial-link,#tabs button){min-height:50px}
+
+#signal.tuning iframe{opacity:0}
+#signal iframe{transition:opacity .12s}
+@media(prefers-reduced-motion:reduce){#signal iframe{transition:none}}
