@@ -170,7 +170,7 @@
 <button id="tuneTitle"></button><div id="by"></div>
 <div class="remote" dir="ltr"><button id="shuffle">${svg('M3 6h3q2 0 4 3l4 6q2 3 4 3h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3')}</button>
 <button id="prev">${svg('M4 5h3v14H4zM20 4 7 12l13 8z')}</button><button id="toggle"></button><button id="next">${svg('M17 5h3v14h-3zM4 4l13 8-13 8z')}</button><div id="like"></div></div>
-<div id="statusTV" role="status"></div></div><aside><h2 id="up"></h2><div id="lineup"></div></aside></div>`;
+<div id="statusTV" role="status"></div></div><aside><h2 id="up"></h2><div id="lineup"></div><button id="moreTV"></button></aside></div>`;
   const get = (id) => tv.querySelector('#' + id);
   get('tvHome').prepend(document.querySelector('.site-header .brand-mark').cloneNode(true));
   const machine = document.querySelector('.site-header .dial-link').cloneNode(true);
@@ -188,13 +188,14 @@
     get('toggle').setAttribute('aria-label', paused ? t('ניגון', 'Play') : t('השהיה', 'Pause'));
     get('shuffle').setAttribute('aria-pressed', shuffled);
   }
+  let shown=12;
   function display() {
     const g = here();
     get('lib').textContent = t('ספרייה', 'Library');
     get('tvlang').textContent = t('English', 'עברית');
     get('up').textContent = t('הבאים בתור', 'Up next');
     get('channel').querySelector('span').textContent =
-      stations[station].label() + '  /  ' + String(at + 1).padStart(2, '0');
+      stations[station].label();
     get('channel').title = t('בחירת רשימה', 'Choose playlist');
     const mode = element('button', 'include', t('לשלב סרטוני לימוד', 'Include lessons'));
     mode.setAttribute('role', 'switch');
@@ -217,7 +218,7 @@
     };
     get('stations').replaceChildren(mode);
     stations.forEach((st, i) => {
-      if ([0, 1, 6].includes(i))
+      if ([0, 1].includes(i))
         get('stations').append(
           element(
             'div',
@@ -234,11 +235,11 @@
       item.setAttribute('aria-pressed', String(i === station));
       item.append(
         element('span', '', st.label()),
-        element('small', '', i === 0 ? '∞' : i >= 6 ? '5' : String(st.make().length)),
+
       );
       item.onclick = () => {
         closePicker();
-        station = i;
+        shown=12;station = i;
         series = st.make();
         original = series.slice();
         shuffled = false;
@@ -263,7 +264,7 @@
       get(id).title = txt;
     }
     get('lineup').replaceChildren();
-    for (let i = 1; i <= Math.min(4, series.length - 1); i++) {
+    for (let i = 1; i <= Math.min(shown, series.length - 1); i++) {
       const n = mod(at + i),
         item = series[n],
         row = element('button', 'row'),
@@ -282,8 +283,11 @@
       row.onclick = () => select(n);
       get('lineup').append(row);
     }
+    get('moreTV').textContent=t('עוד ריקודים','More dances');
+    get('moreTV').hidden=shown>=series.length-1;
     controls();
   }
+  get('moreTV').onclick=()=>{shown+=12;display()};
   function closePicker() {
     get('stations').hidden = true;
     get('channel').setAttribute('aria-expanded', 'false');

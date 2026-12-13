@@ -755,3 +755,21 @@ body.light #television .bar .dial-link {
 #television .library-menu summary span{display:none}
 #television .library-menu-panel .dial-link{width:100%;border-radius:15px}
 #television .library-menu-panel .dial-link span{position:static;clip-path:none;width:auto;height:auto}
+#television .program{display:block;max-width:1330px}
+#television .feature{max-width:1080px;margin:0 auto 35px}
+#television aside{max-width:1330px;margin:0 auto}
+#television #lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#television .row{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:0 0 16px;justify-content:flex-start}
+#television .row img{width:100%;aspect-ratio:16/9;border-radius:12px}
+#television .row>svg{display:none}
+#television #up{margin-bottom:20px}
+#television #moreTV{margin:24px auto;padding:12px 26px;border:1px solid #819bb777;background:linear-gradient(#263d57,#142439);color:#e5f4ff}
+#television .library-menu-panel{left:auto;right:0}
+[dir=rtl] #television .library-menu-panel{left:0;right:auto}
+@media(max-width:1000px){#television #lineup{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ #television #lineup{display:block}
+ #television .row{display:grid;grid-template-columns:37% 1fr;gap:14px;padding:15px 0;align-items:center}
+ #television .feature{margin-bottom:12px}
+ #television #lineup .row:nth-child(n+5){content-visibility:auto;contain-intrinsic-size:auto 115px}
+}
