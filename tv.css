@@ -797,3 +797,34 @@ body .library-menu-panel :is(.menu-home,.dial-link,#tabs button),
 #signal.tuning iframe{opacity:0}
 #signal iframe{transition:opacity .12s}
 @media(prefers-reduced-motion:reduce){#signal iframe{transition:none}}
+
+/* Sunset enamel: one continuous surface from the screen to the remote. */
+body #television .feature {
+  position:relative;
+  padding:clamp(10px,1.7vw,22px);
+  border:1px solid #ffe5cb80;
+  border-radius:clamp(28px,3vw,42px);
+  background:linear-gradient(170deg,#fff0b1 0%,#ffb862 22%,#ff765b 48%,#a44982 73%,#4b4084 100%);
+  box-shadow:inset 0 2px 2px #fff9,inset 0 -2px 3px #21154055,0 18px 45px #160e3038;
+  color:#fff6f3;
+}
+body #television .feature .tube {
+  padding:0;border:0;border-radius:22px;background:transparent;box-shadow:none;
+}
+body #television .feature .tube:before,body #television .feature .tube:after,
+body #television .feature .grille{display:none}
+body #television .feature .bezel{border-radius:22px;padding:5px;background:linear-gradient(145deg,#412934,#120f20 65%,#755066);box-shadow:0 2px 3px #fff4,0 4px 12px #4b1c3850}
+body #television .feature #signal{border-radius:17px}
+body #television .feature .strip{margin:18px 0 12px}
+body #television .feature #tuneTitle{color:#fff9f5;text-shadow:0 1px 3px #431d5955}
+body.light #television .feature #by,body.light #television .feature #statusTV,body #television .feature #by,body #television .feature #statusTV{color:#fff1f3}
+body.light #television .feature :is(#channel,#sound),body #television .feature :is(#channel,#sound){background:#35213e80;color:#fff7ef;border:1px solid #ffe0d64d;box-shadow:inset 0 1px #fff2}
+body #television .feature .remote{background:linear-gradient(#493259b3,#29203dbf);border-color:#f5c8ec66;box-shadow:inset 0 1px #ffeaff55,0 7px 15px #23133640;color:#fff6ff}
+body #television .feature #statusTV{min-height:0;margin:10px 0 0;font-size:13px}
+body #television .feature #statusTV:empty{display:none}
+@media(max-width:600px){
+ body #television .feature .bezel{padding:3px;border-radius:19px}
+ body #television .feature #signal{border-radius:16px}
+ body #television .feature #by{font-size:16px;margin-bottom:16px}
+ body #television .feature .remote{padding:8px 2%}
+}

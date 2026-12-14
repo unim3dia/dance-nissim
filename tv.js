@@ -165,7 +165,7 @@
   document.body.prepend(tv);
   const svg = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
   tv.innerHTML = `<div class="bar"><a id="tvHome" href="#tv" dir="ltr"><strong>Nissim <b>TV</b></strong></a><div><button id="tvlang"></button><a href="#collection" id="lib"></a></div></div>
-<div class="program"><div class="feature"><div class="tube" data-frame="midnight-alloy"><div class="bezel"><div id="signal"></div></div><div class="grille" aria-hidden="true"><i></i><b></b><i></i></div></div>
+<div class="program"><div class="feature"><div class="tube" data-frame="sunset-enamel"><div class="bezel"><div id="signal"></div></div><div class="grille" aria-hidden="true"><i></i><b></b><i></i></div></div>
 <div class="strip"><div class="picker"><button id="channel" aria-expanded="false" aria-controls="stations"><span></span>${svg('M6 9l6 6 6-6')}</button><div id="stations" hidden></div></div><button id="sound"></button></div>
 <button id="tuneTitle"></button><div id="by"></div>
 <div class="remote" dir="ltr"><button id="shuffle">${svg('M3 6h3q2 0 4 3l4 6q2 3 4 3h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3')}</button>
