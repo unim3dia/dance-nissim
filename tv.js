@@ -387,7 +387,21 @@
     get('statusTV').textContent = t('עוברים לריקוד הבא', 'Switching to the next dance');
     timeout = setTimeout(() => select(at + 1), 700);
   }
+  function chooseOpening() {
+    const previous = read('tv-opening', null);
+    const options = stations.map((st, i) => ({ i, queue: st.make() })).filter(({ i, queue }) => queue.length && i !== previous?.station);
+    const choice = options[Math.floor(Math.random() * options.length)];
+    station = choice.i;
+    series = choice.queue;
+    original = series.slice();
+    const positions = series.map((g, i) => ({ i, id: (g.air || featuredRecordings(g)[0]).id })).filter(({ id }) => id !== previous?.videoId);
+    at = positions[Math.floor(Math.random() * positions.length)].i;
+    shown = 12;
+    shuffled = false;
+    write('tv-opening', { station, videoId: record().id });
+  }
   function launch() {
+    chooseOpening();
     active = true;
     initialTune = true;
     muted = true;
