@@ -837,3 +837,10 @@ body #television .feature #statusTV:empty{display:none}
 @keyframes tv-loading-spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){#loadingTV{inset:3px;gap:10px}.loading-wheel{width:38px;height:38px;border-width:4px}}
 @media(prefers-reduced-motion:reduce){.loading-wheel{animation:none;border-color:#ffabcf}}
+
+/* The full Nissim TV mark needs a light field for its navy dancers. */
+#television .bar{min-height:120px;height:auto}
+#television .bar #tvHome{flex:none;min-height:0;border-radius:14px;background:#fff;padding:3px}
+#television #tvHome img{display:block;width:145px;height:auto;max-height:110px;object-fit:contain}
+@media(max-width:600px){#television .bar{min-height:88px}#television #tvHome img{width:105px;max-height:80px}}
+@media(max-width:410px){#television #tvHome img{width:88px;max-height:67px}}
