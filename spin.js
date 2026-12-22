@@ -6,7 +6,6 @@
   const years = [...new Set(list.map(year))],
     first = years.map((y) => list.findIndex((g) => year(g) === y));
   const mod = (n) => ((n % list.length) + list.length) % list.length;
-  const lastTrack = read('dial-track', 'Op5pZzQyHGU');
   const previous = read('dial-seen', []);
   const seen = new Set(Array.isArray(previous) ? previous : []);
   function remember(g) {
@@ -29,10 +28,15 @@
     remember(next);
     return list.indexOf(next);
   }
-  let pos = Math.max(
-      0,
-      list.findIndex((g) => g.main.id === lastTrack),
-    ),
+  function randomStart() {
+    const datedYears = years.filter((value) => value > 0);
+    const margin = Math.floor(datedYears.length * 0.2);
+    const middleYears = datedYears.slice(margin, datedYears.length - margin);
+    const chosenYear = middleYears[Math.floor(Math.random() * middleYears.length)];
+    const candidates = list.map((g, i) => (year(g) === chosenYear ? i : -1)).filter((i) => i >= 0);
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+  let pos = 0,
     idx = -1,
     frame = 0,
     load = 0,
@@ -47,7 +51,7 @@
   deck.innerHTML = `<canvas aria-hidden="true"></canvas><div class="console">
 <div class="rail"><button id="browse">${svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}<span></span></button><a class="insignia" href="#tv"></a><button id="deckLanguage"></button></div>
 <div class="turntable" role="slider" tabindex="0" aria-valuemin="1"><div class="platter"></div><div class="rotor"></div><div class="marker"></div><div class="window"></div><div class="screen" hidden></div></div>
-<div class="radio" hidden><div class="radioBar"><button class="exitRadio"></button><span class="remaining" dir="ltr"></span><button class="full"></button></div></div>
+<div class="radio" hidden><div class="radioBar"><button class="exitRadio"></button><button id="dialSound" type="button"></button><span class="remaining" dir="ltr"></span><button class="full"></button></div></div>
 <div class="notice" role="status"></div><div class="caption" aria-live="polite"><h1><button class="song"></button></h1><div class="credits"></div></div>
 <div class="tuner" role="slider" tabindex="0" aria-valuemin="1"><span class="era"></span><div class="scale"></div></div>
 <div class="transport"><button id="mix">${svg('M3 6h3q2 0 4 3l4 6q2 3 4 3h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3')}</button>
@@ -142,7 +146,6 @@
   }
   // Only warm the starting neighborhood. Never fetch videos or follow every tick.
   const warmFrames = new Map();
-  const start = pos;
   const frameURL = (g) => 'https://i.ytimg.com/vi/' + encodeURIComponent(g.main.id) + '/hq2.jpg';
   function warm(radius) {
     const connection = navigator.connection;
@@ -150,7 +153,7 @@
     if (document.hidden) return;
     for (const offset of [0, -1, 1, -2, 2]) {
       if (Math.abs(offset) > radius) continue;
-      const g = list[mod(start + offset)];
+      const g = list[mod(Math.round(pos) + offset)];
       if (warmFrames.has(g) || (active && g === list[idx])) continue;
       const image = new Image();
       image.fetchPriority = 'low';
@@ -428,6 +431,8 @@
     );
     mix.setAttribute('aria-pressed', shuffle);
     mix.setAttribute('aria-label', t('ניגון אקראי', 'Shuffle'));
+    q('#dialSound').textContent = session?.muted ? t('הפעלת קול', 'Sound on') : t('השתקה', 'Mute');
+    q('#dialSound').setAttribute('aria-label', q('#dialSound').textContent);
     q('.full').textContent = t('לריקוד המלא', 'Watch full dance');
     q('.exitRadio').textContent = t('עצירה', 'Stop');
     q('.song').title = t('פתיחת הריקוד', 'Open dance');
@@ -512,7 +517,7 @@
     }
     stop();
     pos = idx;
-    const s = (session = { failures: 0 });
+    const s = (session = { failures: 0, muted: true });
     stage.hidden = false;
     screen.hidden = false;
     controls();
@@ -552,6 +557,7 @@
               clearTimeout(s.wait);
               s.ready = true;
               e.target.getIframe().allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+              e.target.mute();
               tune(s);
               s.clock = setInterval(() => {
                 if (session !== s || !s.id || s.paused) return;
@@ -622,6 +628,15 @@
       .catch(fail);
   }
   q('.exitRadio').onclick = endRadio;
+  q('#dialSound').onclick = () => {
+    if (!session) return;
+    session.muted = !session.muted;
+    if (session.ready) {
+      if (session.muted) session.player.mute();
+      else session.player.unMute();
+    }
+    controls();
+  };
   q('.song').onclick = play;
   q('.full').onclick = play;
   go.onclick = radio;
@@ -662,12 +677,15 @@
     document.body.classList.toggle('spinning', active);
     stop();
     if (active) {
+      pos = randomStart();
+      idx = -1;
       $('libraryMenu').open = false;
       window.scrollTo({ top: 0, behavior: 'instant' });
       local();
       warm(2);
       glow();
       disc.focus({ preventScroll: true });
+      radio();
     } else if (leaving) {
       endRadio();
       if (opened) $('danceDialog').close();
