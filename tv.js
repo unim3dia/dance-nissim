@@ -28,6 +28,8 @@
     failed = 0,
     timeout,
     started = false,
+    initialTune = true,
+    tuneJob,
     serial = 0,
     opened = false;
   const channelLists = [
@@ -322,7 +324,7 @@
     warmJob = setTimeout(() => {
       if (!active || navigator.connection?.saveData) return;
       const keep = new Set();
-      for (const offset of [-1, 0, 1]) {
+      for (const offset of [-2, -1, 0, 1, 2]) {
         const g = series[mod(at + offset)];
         const v = g.air || featuredRecordings(g)[0];
         const url = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg';
@@ -352,19 +354,24 @@
     display();
     warmNeighbors();
     clearTimeout(timeout);
+    clearTimeout(tuneJob);
     const id = record().id;
     get('signal').style.backgroundImage =
       'url(https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg)';
     get('signal').classList.add('tuning');
+    get('signal').classList.toggle('initial-tune', initialTune);
     get('statusTV').textContent = t('טוען…', 'Tuning in…');
     if (!ready) return;
     player.getIframe().title = title(here());
     if (muted) player.mute();
     else player.unMute();
-    player.loadVideoById({ videoId: id, startSeconds: record().type === 'teaching' ? 0 : 10 });
-    timeout = setTimeout(() => {
-      if (!started && !paused && active) skip();
-    }, 12000);
+    tuneJob = setTimeout(() => {
+      if (!active || paused) return;
+      player.loadVideoById({ videoId: id, startSeconds: record().type === 'teaching' ? 0 : 10 });
+      timeout = setTimeout(() => {
+        if (!started && !paused && active) skip();
+      }, 12000);
+    }, 120);
   }
   function skip() {
     clearTimeout(timeout);
@@ -380,6 +387,7 @@
   }
   function launch() {
     active = true;
+    initialTune = true;
     muted = true;
     ready = false;
     failed = 0;
@@ -413,7 +421,8 @@
                   player.pauseVideo();
                   return;
                 }
-                get('signal').classList.remove('tuning');
+                get('signal').classList.remove('tuning', 'initial-tune');
+                initialTune = false;
                 started = true;
                 paused = false;
                 failed = 0;
@@ -431,7 +440,8 @@
               if (valid()) skip();
             },
             onAutoplayBlocked: () => {
-              get('signal').classList.remove('tuning');
+              get('signal').classList.remove('tuning', 'initial-tune');
+              initialTune = false;
               if (valid()) {
                 paused = true;
                 controls();
@@ -445,13 +455,15 @@
         if (valid()) {
           paused = true;
           controls();
-          get('signal').classList.remove('tuning');
+          get('signal').classList.remove('tuning', 'initial-tune');
+          initialTune = false;
           get('statusTV').textContent = t('לחצו כדי לנסות שוב', 'Tap Play to retry');
         }
       });
   }
   function leave() {
     clearTimeout(warmJob);
+    clearTimeout(tuneJob);
     if (opened) $('danceDialog').close();
     active = false;
     serial++;
