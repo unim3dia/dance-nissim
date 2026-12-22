@@ -848,7 +848,3 @@ body #television .feature #statusTV:empty{display:none}
 #television #tvHome .tv-logo-light{display:none}
 body.light #television #tvHome .tv-logo-dark{display:none}
 body.light #television #tvHome .tv-logo-light{display:block}
-
-/* A soft halo reveals the navy TV silhouette on the dark page. */
-body:not(.light) #television .bar #tvHome{position:relative;isolation:isolate}
-body:not(.light) #television .bar #tvHome::before{content:'';position:absolute;z-index:-1;inset:10% -10% 2%;border-radius:50%;background:radial-gradient(ellipse at 50% 58%,#f4f8ffcc 0%,#d9eaff88 35%,#a8d5ff33 58%,transparent 76%);filter:blur(8px);pointer-events:none}
