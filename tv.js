@@ -166,7 +166,7 @@
   tv.hidden = true;
   document.body.prepend(tv);
   const svg = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
-  tv.innerHTML = `<div class="bar"><a id="tvHome" href="#tv" aria-label="Nissim TV / ריקודי עם"><img src="assets/nissim-tv-logo.png" alt="" width="145" height="108"></a><div><button id="tvlang"></button><a href="#collection" id="lib"></a></div></div>
+  tv.innerHTML = `<div class="bar"><a id="tvHome" href="#tv" aria-label="Nissim TV / ריקודי עם"><img class="tv-logo-dark" src="assets/nissim-tv-logo-dark.png" alt="" width="145" height="108"><img class="tv-logo-light" src="assets/nissim-tv-logo.png" alt="" width="145" height="108"></a><div><button id="tvlang"></button><a href="#collection" id="lib"></a></div></div>
 <div class="program"><div class="feature"><div class="tube" data-frame="sunset-enamel"><div class="bezel"><div id="signal"></div><div id="loadingTV" aria-hidden="true"><span class="loading-wheel"></span><span id="loadingTextTV"></span></div></div><div class="grille" aria-hidden="true"><i></i><b></b><i></i></div></div>
 <div class="strip"><div class="picker"><button id="channel" aria-expanded="false" aria-controls="stations"><span></span>${svg('M6 9l6 6 6-6')}</button><div id="stations" hidden></div></div><button id="sound"></button></div>
 <button id="tuneTitle"></button><div id="by"></div>

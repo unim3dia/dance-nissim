@@ -844,3 +844,7 @@ body #television .feature #statusTV:empty{display:none}
 #television #tvHome img{display:block;width:145px;height:auto;max-height:110px;object-fit:contain}
 @media(max-width:600px){#television .bar{min-height:88px}#television #tvHome img{width:105px;max-height:80px}}
 @media(max-width:410px){#television #tvHome img{width:88px;max-height:67px}}
+
+#television #tvHome .tv-logo-light{display:none}
+body.light #television #tvHome .tv-logo-dark{display:none}
+body.light #television #tvHome .tv-logo-light{display:block}
