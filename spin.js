@@ -115,7 +115,9 @@
   new ResizeObserver(glow).observe(deck);
   function local() {
     q('#browse span').textContent = t('ספרייה', 'Library');
-    q('#deckLanguage').textContent = t('English', 'עברית');
+    q('#deckLanguage').textContent = t('EN', 'עב');
+    q('#deckLanguage').setAttribute('aria-label', t('Switch to English', 'מעבר לעברית'));
+    q('#deckLanguage').title = t('Switch to English', 'מעבר לעברית');
     q('.insignia').replaceChildren(
       document.querySelector('.brand-mark svg').cloneNode(true),
       t('ריקודי עם ניסים', 'Dance Nissim'),

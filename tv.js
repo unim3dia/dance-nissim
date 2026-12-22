@@ -194,7 +194,9 @@
     const g = here();
     get('loadingTextTV').textContent = t('מכינים את הריקוד… נא להמתין', 'Getting your dance ready… Please wait');
     get('lib').textContent = t('ספרייה', 'Library');
-    get('tvlang').textContent = t('English', 'עברית');
+    get('tvlang').textContent = t('EN', 'עב');
+    get('tvlang').setAttribute('aria-label', t('Switch to English', 'מעבר לעברית'));
+    get('tvlang').title = t('Switch to English', 'מעבר לעברית');
     get('up').textContent = t('הבאים בתור', 'Up next');
     get('channel').querySelector('span').textContent =
       stations[station].label();
