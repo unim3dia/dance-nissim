@@ -1,0 +1,33 @@
+/* Search sheet, sized for older dancers and low vision. */
+.finder { --paper: #0f1f36; --words: #fff; --quiet: #d5e4f1; --edge: #58718c; --accent: #ffce7a; width: min(100%, 640px); max-width: none; height: 100dvh; max-height: none; margin: 0 auto; padding: 0 16px 40px; border: 0; background: var(--paper); color: var(--words); font-family: Heebo, sans-serif; overflow-y: auto; overscroll-behavior: contain; }
+body.light .finder { --paper: #fff; --words: #14263b; --quiet: #33495f; --edge: #6d8297; --accent: #0b57a4; }
+.finder::backdrop { background: #060d1acc; }
+.finder form { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; margin: 0 -16px; padding: calc(14px + env(safe-area-inset-top)) 16px 12px; background: var(--paper); }
+.finder-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding-inline: 14px; border: 2px solid var(--edge); border-radius: 14px; }
+.finder-field:focus-within { border-color: var(--accent); }
+.finder-field svg, .find-open svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.finder input { flex: 1; min-width: 0; min-height: 58px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: 500 24px/1.2 Heebo, sans-serif; box-shadow: none; }
+.finder input::placeholder { color: var(--quiet); opacity: 1; }
+.finder .finder-close { flex: none; min-height: 58px; padding: 0 8px; border: 0; background: none; color: inherit; font: 700 20px Heebo, sans-serif; }
+.finder-note { margin: 8px 0; min-height: 1.4em; font-size: 20px; color: var(--quiet); }
+.finder-results { list-style: none; margin: 0; padding: 0; }
+.finder-results button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 10px 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--edge) 45%, transparent); border-radius: 0; background: none; color: inherit; text-align: start; font: inherit; }
+.finder-results button:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.finder-results img { flex: none; width: 104px; height: 78px; object-fit: cover; border-radius: 8px; background: var(--edge); }
+.finder-results button > span { min-width: 0; display: grid; gap: 2px; }
+.finder-results strong { font: 700 28px/1.1 'Frank Ruhl Libre', serif; overflow-wrap: anywhere; }
+.finder-results span span, .finder-results small { font-size: 20px; line-height: 1.25; color: var(--quiet); }
+.finder-results small { color: var(--accent); }
+.finder button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rail-end { display: flex; align-items: center; gap: 4px; }
+/* Room for the search button in the narrowest top bars. */
+#deck .rail > .rail-end { width: auto; min-width: 23%; }
+@media (max-width: 379px) {
+  #deck .rail { padding-inline: 8px; }
+  #deck .insignia svg, #deck #browse span { display: none; }
+  #deck .insignia { font-size: 18px; white-space: nowrap; }
+  #deck .rail > :first-child { width: auto; }
+  #television .bar { padding-inline: 8px; }
+  #television .bar > div { gap: 3px; }
+  #television #tvHome img { width: 76px; }
+}

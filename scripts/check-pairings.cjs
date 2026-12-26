@@ -10,7 +10,7 @@ vm.runInContext(app.slice(0,app.indexOf('const t='))+';window.dances=dances;wind
 const {CATALOG:catalog,ARCHIVE_PAIRING_REVIEW:review,dances}=context.window;
 const videos=new Map(catalog.map(v=>[v.id,v])),groupFor=new Map(dances.flatMap(g=>g.records.map(v=>[v.id,g])));
 for(const [id,type] of Object.entries(review.typeCorrections))assert.equal(videos.get(id).type,type);
-for(const rule of [...review.titleMatches,...review.creditMatches])for(const id of rule.ids){
+for(const rule of [...review.titleMatches,...review.creditMatches,...review.filmReview])for(const id of rule.ids){
   assert.equal(groupFor.get(id).key,groupFor.get(rule.sourceId).key,`Reviewed companion is still split: ${id}`);
   assert.ok(rule.reason,'Pairing correction needs an evidence explanation');
 }
@@ -29,8 +29,10 @@ for(const pair of [['dw75Ye_bb38','ZHM0OrPRaeo'],['k8i8BbJxm74','UwHpDm7mAxo'],[
   assert.equal(group.key,groupFor.get(pair[1]).key);
   assert.ok(featured.some(v=>v.type==='teaching')&&featured.some(v=>v.type!=='teaching'),`Watch/Learn pair missing: ${group.key}`);
 }
+// A recording uploaded twice must not stand in for both the dance and its lesson when another exists.
+for(const id of review.copiesOfCompanion)assert.ok(!context.window.featured(groupFor.get(id)).some(v=>v.id===id),`Copy is still featured: ${id}`);
 // Similar titles are not enough to collapse different dances.
-for(const [a,b] of [['pvz3C7j7eZ0','UpzC4tR7nQU'],['Ayg3kfn42pM','0W1Wp5VGThI'],['vcD45583LWY','JmpeNvE6Fb4']])assert.notEqual(groupFor.get(a).key,groupFor.get(b).key,'Distinct choreographies were merged');
+for(const [a,b] of [['pvz3C7j7eZ0','UpzC4tR7nQU'],['Ayg3kfn42pM','0W1Wp5VGThI']])assert.notEqual(groupFor.get(a).key,groupFor.get(b).key,'Distinct choreographies were merged');
 assert.ok(!/Teaching available|כולל לימוד|\$\{featuredRecordings\(g\)\.length\} recordings/.test(app),'Redundant availability/count badges returned');
 const paired=dances.filter(g=>g.records.some(v=>v.type!=='teaching')&&g.records.some(v=>v.type==='teaching'));
 const debka=dances.filter(g=>g.main.he==='דבקה כייף');
@@ -44,6 +46,6 @@ assert.equal(debkaChoices.find(v=>v.type==='dance')?.id,'lP1GCJi2Qaw');
 assert.equal(debkaChoices.find(v=>v.type==='live')?.id,'_YVMBD_QDWM');
 assert.ok(debkaChoices.some(v=>v.type==='teaching'));
 assert.equal(debkaChoices.length,3);
-assert.equal(dances.length,796);
-assert.equal(paired.length,592);
-console.log(`Verified all ${catalog.length} public source titles, ${review.titleMatches.length+review.creditMatches.length} reviewed merge rules, 592 Watch/Learn cards, favorite migration, and distinct-dance safeguards.`);
+assert.equal(dances.length,753);
+assert.equal(paired.length,609);
+console.log(`Verified all ${catalog.length} public source titles, ${review.titleMatches.length+review.creditMatches.length+review.filmReview.length} reviewed merge rules, 609 Watch/Learn cards, favorite migration, and distinct-dance safeguards.`);

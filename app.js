@@ -119,10 +119,13 @@ for(const key of [...saved]){const replacements=renamedKeys.get(key);if(replacem
 recent=[...new Set(recent.map(key=>renamedKeys.get(key)?.size===1?[...renamedKeys.get(key)][0]:key))];write('favorites',[...saved]);write('recent',recent);
 const preferredDemo={'אישה על החוף':'3sNhV4J9Awo','הצריף הרעוע':'-VT9BJBqX-8'};
 const preferredLesson={'הצריף הרעוע':'XWN9v6t3NuI'};
-const dances=[...groups.values()].map(g=>{g.records.sort((a,b)=>b.vn-a.vn);g.main=g.records.find(v=>v.id===preferredDemo[g.records[0].he])||g.records.find(v=>v.type==='dance')||g.records.find(v=>v.type==='live')||g.records[0];g.search=[...g.records.map(v=>`${v.he} ${v.en} ${v.rom||''} ${v.rawHe||''} ${v.rawEn||''}`),g.main.choreoHe,g.main.choreoEn].filter(Boolean).join(' ');return g});
+// The same recording uploaded as both dance and lesson should never stand in for the other one.
+const companionCopies=new Set(window.ARCHIVE_PAIRING_REVIEW?.copiesOfCompanion);
+const dances=[...groups.values()].map(g=>{g.records.sort((a,b)=>b.vn-a.vn);g.main=g.records.find(v=>v.id===preferredDemo[g.records[0].he])||g.records.find(v=>v.type==='dance'&&!companionCopies.has(v.id))||g.records.find(v=>v.type==='dance')||g.records.find(v=>v.type==='live')||g.records[0];g.search=[...g.records.map(v=>`${v.he} ${v.en} ${v.rom||''} ${v.rawHe||''} ${v.rawEn||''}`),g.main.choreoHe,g.main.choreoEn].filter(Boolean).join(' ');return g});
 // Feature one recording per kind without deleting alternate archival uploads.
 function featuredRecordings(group){
-  const ordered=[group.main,...group.records];
+  const all=[group.main,...group.records];
+  const ordered=[...all.filter(v=>!companionCopies.has(v.id)),...all];
   const watch=ordered.find(v=>v.type==='dance')||ordered.find(v=>v.type==='live');
   const learn=ordered.find(v=>v.id===preferredLesson[group.main.he]&&v.type==='teaching')||ordered.find(v=>v.type==='teaching');
   const live=watch?.type==='dance'?ordered.find(v=>v.type==='live'):null;

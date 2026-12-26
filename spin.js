@@ -49,7 +49,7 @@
   document.body.prepend(deck);
   const svg = (d) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
   deck.innerHTML = `<canvas aria-hidden="true"></canvas><div class="console">
-<div class="rail"><button id="browse">${svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}<span></span></button><a class="insignia" href="#tv"></a><button id="deckLanguage"></button></div>
+<div class="rail"><button id="browse">${svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}<span></span></button><a class="insignia" href="#tv"></a><div class="rail-end"><button class="find-open"></button><button id="deckLanguage"></button></div></div>
 <div class="turntable" role="slider" tabindex="0" aria-valuemin="1"><div class="platter"></div><div class="rotor"></div><div class="marker"></div><div class="window"></div><div class="screen" hidden></div></div>
 <div class="radio" hidden><div class="radioBar"><button class="exitRadio"></button><button id="dialSound" type="button"></button><span class="remaining" dir="ltr"></span><button class="full"></button></div></div>
 <div class="notice" role="status"></div><div class="caption" aria-live="polite"><h1><button class="song"></button></h1><div class="credits"></div></div>
@@ -697,6 +697,15 @@
       } else document.querySelector('.dial-link').focus({ preventScroll: true });
     }
   }
+  document.addEventListener('nissim-play-dance', (e) => {
+    const n = active ? list.findIndex((g) => g.key === e.detail.key) : -1;
+    if (n < 0) return;
+    stop();
+    if (idx >= 0 && idx !== n) history.push(idx);
+    pos = n;
+    draw();
+    if (!session) radio();
+  });
   q('#browse').onclick = () => (location.hash = 'collection');
   addEventListener('hashchange', route);
   route();

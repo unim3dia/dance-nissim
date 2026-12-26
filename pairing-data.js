@@ -33,6 +33,55 @@ window.ARCHIVE_PAIRING_REVIEW={
     {ids:['KkGmjra4p0Q'],sourceId:'Vxa3ed1Fw18',reason:'Same creator and distinctive title prefix; original filename names Shoshana Koplovitz.'},
     {ids:['JNjZqEyTtv4'],sourceId:'SpuCAcTEamA',reason:'Daniel/Danielle spelling variant; same creator Naftali Kadosh.'}
   ],
+  // Reviewed 2026-12-26 from the films themselves: opening title cards, matching sessions, and identical recordings.
+  filmReview:[
+    {ids:['BH8v5ZatOLE'],sourceId:'KngEOuoyO0c',title:true,reason:'Lesson title card reads Chamaniyot Mul HaShemesh, Shlomo Maman, 2002; its catalog title said Acher. Filmed in the same session.'},
+    {ids:['SvFgIEPJXCc'],sourceId:'u_QIYSPOxRs',reason:'Opening title card reads Ima Adama, Oren Shmuel, 2001. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['7ZtbxrESkB8'],sourceId:'qipUhUGAXLo',reason:'Same title, year and formation. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['5H9yuE2gwSs','jeSDyLNgeo4'],sourceId:'PfcnRf-2hcU',reason:'Same title, year and formation; dance title card credits the Lipsons. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['i99P6Ac_YdY','MELp_nOoMhU'],sourceId:'pZP5yT2Z-BE',reason:'Opening title card reads Darbuka, Shmulik Gov-Ari, 1995. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['SRzdS8hY7LE','sP-k-Xc9w44'],sourceId:'2kjthm39nNM',reason:'Opening title card reads Hatzoani, Ira Weisburd, 2004. Dance and lesson were filmed in the same session (same dancers, clothes and room). The earlier Nissim credit came from the DVD banner.'},
+    {ids:['ykAYlarJcms'],sourceId:'1itnAMNmJIA',reason:'Same title and year; credit was missing on the lesson. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['mjMIoDLHu-Q'],sourceId:'dcxJBu2FdvI',reason:'Opening title card reads Ze HaZemer, Telem & Emanuel, 1986. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['bdrbOnt3DDo'],sourceId:'5OEieOZTfWM',reason:'Both title cards read Cholemet, David Dassa, 2008; the co-creator was missing on the dance. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['hh_V6HrkQu0'],sourceId:'m-2q9ycd3W4',reason:'Opening title card reads Yom Shabbat, Israel Yaakovi, 2006. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['w0JYo14jxbk','Vlrx9uQ20zw'],sourceId:'xqTPIX5meUQ',reason:'Both title cards read Yemenite Rap, Israel Yaakovi, 2001. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['tnBZyleGcXg'],sourceId:'l4PqWX23ebI',reason:'Both title cards read Yafyufa, Dudu Barzilai & Edo Israeli, 2009.'},
+    {ids:['83E7cqNMZcw','CnlGhN5KRas'],sourceId:'j9mX3MwhFls',reason:'Same title; lesson source title names Avner and Shiker. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['tOtVhwBVUkY'],sourceId:'_rFCiugAARk',title:true,reason:'Short title of Lo Ahavti Dai. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['xb7LvupSbfg'],sourceId:'RjWaSxadMgM',reason:'Opening title card reads Machol HaOhavim, Shlomo Maman, 1978.'},
+    {ids:['M0ucIRZlj28'],sourceId:'U9ZJ01oZgU4',reason:'Identical footage to the dance already filed under Dudu Barzilay (same stills and length); lesson title card credits him.'},
+    {ids:['fzjA1uSPsyU'],sourceId:'g5OOMCv-luo',reason:'Same title and year (1968); lesson title card credits Rivka Shturman. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['H2NqtWE1TVI'],sourceId:'enIkKuOQ9SA',title:true,reason:'Same dance with a shortened title; same year and creator. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['2jJ86V3A2Ew','Bmx1XJQ5qO8'],sourceId:'R31hVh9Z_iI',title:true,reason:'All title cards read Nitzanim Nireu BaAretz, Tzvi Fridhaber, 1972.'},
+    {ids:['vie6xPjfei8','xLLII8IEI3g'],sourceId:'GCUO33q599M',reason:'Both title cards read Nachon SheAt Kan, Nurit Grinfeld & Marko Ben Shimon, 2009.'},
+    {ids:['MgUKX1W05Cc'],sourceId:'ie3HHxZKNbM',reason:'Same title; the dance had no verified credit. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['zj5Bbb1MmhY','nArwB0URsPc'],sourceId:'fDEiT8sngoQ',reason:'Both title cards read Silchi Li, Naftali Kadosh, 2010.'},
+    {ids:['2WvTCuF2svE','fRNeoc6csP4'],sourceId:'f6XGW5sK85M',reason:'Title cards read Od Nagea, Eli Segal & Sefi Aviv, 2012.'},
+    {ids:['N-9R3z0Zjgw'],sourceId:'fxxnQ2fizLY',reason:'Opening title card reads Pney Malach, Moshe Eskayo, 1996. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['Ryct4mypbXc'],sourceId:'JsEir4gecZo',reason:'Both title cards read Parparim, Gadi Bitton, 2000. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['JBGu-pmY_Qk','Pwo_QOw39ts'],sourceId:'VAqU594Z2l8',reason:'Opening title card reads Rak Ata, Moshe Eskayo, 2010. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['YpEcjoDJANY'],sourceId:'oamm2DhTCYE',title:true,reason:'Both title cards read Shav Ani Elaich, David Ben-Naim, 1985. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['2bil_keOyjc'],sourceId:'2OjQGDX7Q5Y',reason:'Opening title card reads Shir HaKirba, Raffi Ziv, 2003. The two lessons are the same recording.'},
+    {ids:['aCNXIMldXbM','dTCwMXWyr1M'],sourceId:'ux5rBknqeAw',reason:'Opening title card reads Od Yom, Mali & Moshe, 2005. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['xysfQYpNtiw','xHBWTPqTzeQ'],sourceId:'xiDTSdbLKno',reason:'Opening title card reads Matzileynu, Maor Ben-Ami & Nir Dor, 2010. The lesson source title names both creators.'},
+    {ids:['hLznxk43LiQ'],sourceId:'cryITuxUd9k',title:true,reason:'The lesson is the same recording as the one already filed with this dance (same length and stills).'},
+    {ids:['RuKShF0tjTk'],sourceId:'JqflBuWvAQc',reason:'Lesson source title names Eyal Bar Kayma. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['mQB7UILoHjw'],sourceId:'rqWAjA5kGbg',reason:'Same title, year and formation; same length as the lesson already filed with this dance. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['Als6vWeYnDg','MwZ_EPkFC9o'],sourceId:'0KP8RmW9tDM',title:true,reason:'Lesson source title names Yoram and Segal; the two lessons are the same recording. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['bM0B4P0catc'],sourceId:'j-8veDZcLlY',reason:'Lesson source title names A. Eliyahu. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['xrZX-T6cK8I'],sourceId:'KZ4LkOGCHos',reason:'Opening title card reads Yom Huledet, Victor Gabbai, 2001. It was filed with the different dance by Itzik Saada.'},
+    {ids:['gWm60VqnnGA','P3mpba5UuDA'],sourceId:'9UTVUwd__Cs',reason:'Same title, year and formation. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['JmpeNvE6Fb4'],sourceId:'pAIORytwpF0',reason:'Title card reads Hinach Yafa, Yankale Levy, 1966; the earlier Nissim credit came from the DVD banner. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['kuks7ndUMwY'],sourceId:'aXc8euqe3WE',title:true,reason:'Lesson title card reads HaIsh HaHu, Kobi Michaeli and Gadi Bitton, 2006. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+    {ids:['IVZc73-HOIs','YQ7wTVUZK2M'],sourceId:'YOBl_HGfM1k',reason:'Title cards read Yad Ktana, Meir Shem-Tov, 1991.'},
+    {ids:['IluFzDEz0kI','0qRdd_mVd_w'],sourceId:'moNNt41xs-8',title:true,reason:'Spelling variant; identical recordings with the same title cards.'},
+    {ids:['HOO1TTT8GQo','YmwnPqIsxAY','e3wguEE4OHQ','bnMzIvqsUxQ'],sourceId:'BrfiweDATKA',reason:'Identical recordings to those already credited to Avi Peretz.'},
+    {ids:['7k1jBTdE4lw'],sourceId:'5Ad-_s7clJg',title:true,reason:'Identical recording; the word Rikud was dropped from the title.'},
+    {ids:['qOMfMFwnuwY'],sourceId:'cU_fctT5R7c',title:true,reason:'Dance found on the public channel on 2026-12-26; same title and formation. Dance and lesson were filmed in the same session (same dancers, clothes and room).'},
+  ],
+  // One recording uploaded as both dance and lesson. A card shows its other, distinct recording first.
+  copiesOfCompanion:['x2iAbjMy4w0','_n7QXZrY5Ds','G5VWAqq_Afs','97_aRMW3qtk','UFd_3yYK0DE','m83PUPpIFiE','aULBK6udr6c','Cg8t2CeVEsE','-UWDYvIi3Eo','p556s8ksQmU','EWHLfcJW-Yg','c8D3acLqFCE','g6oi9FDWhzs','7oHDOeFedFc','4DByEcskLFg','O9hSU8RK3hc','v0OSyk8pXWg','Y1etSXsy-oU','DyjvELxZosM','GkkKzQuo2aQ'],
   // Restore credits from a companion's verified title card, or a cited dance registry.
   creditMatches:[
     {ids:['jGxEvJAojec'],sourceId:'lP1GCJi2Qaw',reason:'Curator correction 2026-10-24: Debka Keff is by Moshe Eskayo, confirmed by the studio and live title cards; the Lipson credit was incorrect.'},
@@ -72,7 +121,7 @@ function applyPairingReview(catalog,review=window.ARCHIVE_PAIRING_REVIEW){
     const video=catalog.find(v=>v.id===id);if(!video)throw new Error(`Unknown pairing review recording: ${id}`);
     video.type=type;
   }
-  for(const [rules,credit] of [[review.titleMatches,false],[review.creditMatches,true]])for(const rule of rules){
+  for(const [rules,credit] of [[review.titleMatches,false],[review.creditMatches,true],[review.filmReview,true]])for(const rule of rules){
     const source=sources.get(rule.sourceId);if(!source)throw new Error(`Unknown pairing source: ${rule.sourceId}`);
     for(const id of rule.ids){
       const video=catalog.find(v=>v.id===id);if(!video)throw new Error(`Unknown pairing target: ${id}`);
