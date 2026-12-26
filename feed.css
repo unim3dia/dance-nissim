@@ -5,7 +5,7 @@ body.in-feed { overflow: hidden; }
 .feed button, .feed a { color: inherit; font: inherit; text-decoration: none; }
 .feed svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .feed-backdrop { position: absolute; inset: -60px; background: center / cover; filter: blur(38px) brightness(.42) saturate(1.25); }
-.feed-column { container-type: inline-size; position: relative; height: 100dvh; max-width: 100%; margin: 0 auto; overflow: hidden; background: var(--night); }
+.feed-column { touch-action: none; container-type: inline-size; position: relative; height: 100dvh; max-width: 100%; margin: 0 auto; overflow: hidden; background: var(--night); }
 @media (min-width: 620px) { .feed-column { width: min(100vw, max(400px, 62dvh)); box-shadow: 0 0 70px #000a; } }
 
 .feed-stage { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
@@ -52,17 +52,19 @@ body.in-feed { overflow: hidden; }
   .feed .feed-tabs button { padding-inline: 4px; font-size: 18px; }
 }
 
+/* Always on the right, under the thumb of a hand holding the phone, in both languages. */
+.feed-fit { position: absolute; z-index: 3; right: 10px; top: calc(80px + env(safe-area-inset-top)); }
 .feed-actions { position: absolute; z-index: 3; inset-inline-end: 10px; bottom: calc(22px + env(safe-area-inset-bottom)); display: grid; gap: 13px; }
-.feed .feed-actions :is(a, button) { width: 56px; height: 56px; min-width: 0; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: #0a1526a6; color: #fff; box-shadow: none; transition: background .2s, scale .15s; }
-.feed .feed-actions :is(a, button):hover { background: #0a1526e6; }
-.feed .feed-actions :is(a, button):active { scale: .9; }
+.feed :is(.feed-actions :is(a, button), .feed-round) { width: 56px; height: 56px; min-width: 0; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: #0a1526a6; color: #fff; box-shadow: none; transition: background .2s, scale .15s; }
+.feed :is(.feed-actions :is(a, button), .feed-round):hover { background: #0a1526e6; }
+.feed :is(.feed-actions :is(a, button), .feed-round):active { scale: .9; }
 .feed .feed-actions .favorite[aria-pressed='true'] svg { fill: var(--coral); stroke: var(--coral); }
 .feed .feed-actions .feed-sound.is-muted { background: var(--gold); color: #14263b; }
 .feed :is(a, button):focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 .feed-hint { position: absolute; z-index: 2; inset: auto 0 calc(12px + env(safe-area-inset-bottom)); text-align: center; font-size: clamp(21px, 6cqi, 26px); line-height: 1.2; font-weight: 700; text-shadow: 0 1px 9px #000, 0 0 3px #000; opacity: 0; pointer-events: none; }
 .feed-hint svg { display: block; margin: 0 auto -3px; }
-.feed-status { position: absolute; z-index: 4; top: 88px; inset-inline: 24px; text-align: center; font-size: 22px; line-height: 1.25; font-weight: 700; text-shadow: 0 1px 8px #000; pointer-events: none; }
+.feed-status { position: absolute; z-index: 4; top: 88px; inset-inline: 76px; text-align: center; font-size: 22px; line-height: 1.25; font-weight: 700; text-shadow: 0 1px 8px #000; pointer-events: none; }
 .is-nudging .feed-tile { animation: feed-nudge 3.2s var(--glide); }
 .is-nudging .feed-hint { animation: feed-hint 3.2s ease; }
 .is-nudging .feed-actions { animation: feed-nudge 3.2s var(--glide); }

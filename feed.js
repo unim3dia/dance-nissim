@@ -12,6 +12,8 @@
   const REVEAL_DELAY = 650; // Lets the first frames settle before the still fades.
   const WARM_RATE = 0.25; // The next dance idles muted and slow: resuming a paused video flashes YouTube's pause icon for 3 seconds.
   const WARM_DRIFT = 5; // Seconds a waiting dance may drift before it restarts on arrival.
+  const GUARD_EVERY = 700, GUARD_TRIES = 8; // How often, and how many times, a stalled video is started again.
+  const PINCH = 1.18; // How far two fingers must spread or close to change the picture size.
   const framing = window.VIDEO_FRAMING || {};
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const svg = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
@@ -36,7 +38,8 @@
       <div class="feed-tabs" role="group"><button data-kind="0"></button><button data-kind="1"></button></div>
       <div class="feed-links"><a class="feed-dial" href="#dial">${DIAL_ICON}</a><a class="feed-tv" href="#tv" aria-label="Nissim TV" title="Nissim TV">${TV_ICON}</a><button class="find-open"></button><button class="feed-language"></button><a class="feed-library" href="#collection">${ICONS.grid}</a></div></header>
     <div class="feed-hint" aria-hidden="true">${ICONS.up}<span></span></div>
-    <div class="feed-actions"><div class="feed-save"></div><a class="feed-talk" target="_blank" rel="noopener">${ICONS.talk}</a><button class="feed-fit"></button><button class="feed-sound"></button></div>
+    <div class="feed-actions"><div class="feed-save"></div><button class="feed-talk">${ICONS.talk}</button><button class="feed-sound"></button></div>
+    <button class="feed-round feed-fit"></button>
     <div class="feed-status" role="status"></div></div>`;
   document.body.append(feed);
   const q = (s) => feed.querySelector(s);
@@ -171,21 +174,33 @@
       slot.api.mute();
     }
   }
-  // Phones may refuse sound for a video that was not itself tapped. Playing silently beats stopping.
   function sound(slot) {
     if (!slot.ready) return;
-    if (muted) return slot.api.mute();
-    slot.api.unMute();
-    const run = epoch;
-    setTimeout(() => {
-      if (run !== epoch || paused || muted || slot.index !== at || !slot.ready) return;
-      if (slot.api.getPlayerState() === 2) {
-        muted = true;
-        slot.api.mute();
-        slot.api.playVideo();
-        controls();
-      }
-    }, 900);
+    muted ? slot.api.mute() : slot.api.unMute();
+    keepPlaying(slot);
+  }
+  function playSilently(slot) {
+    muted = true;
+    slot.api.mute();
+    slot.api.playVideo();
+    controls();
+  }
+  // Phones may refuse sound, or stall, on a video that was not itself tapped. Playing silently beats stopping.
+  function keepPlaying(slot) {
+    const { id } = slot, run = epoch;
+    let steady = 0, stalled = 0;
+    clearInterval(slot.guard);
+    slot.guard = setInterval(() => {
+      if (run !== epoch || slot.index !== at || slot.id !== id || paused || steady > 2 || stalled > GUARD_TRIES) return clearInterval(slot.guard);
+      if (document.hidden) return;
+      const state = slot.api.getPlayerState();
+      if (state === 1) return void steady++;
+      steady = 0;
+      if (state === 0 || state === 3) return; // Ended or buffering: YouTube moves on by itself.
+      stalled++;
+      if (!muted && (state === 2 || stalled > 3)) return playSilently(slot);
+      slot.api.playVideo();
+    }, GUARD_EVERY);
   }
   function onState(slot, state) {
     const current = slot.index === at && active;
@@ -228,7 +243,12 @@
             },
             onStateChange: (e) => run === epoch && onState(slot, e.data),
             onError: () => run === epoch && skipBroken(slot),
-            onAutoplayBlocked: () => { if (run === epoch && slot.index === at) { paused = true; controls(); } },
+            onAutoplayBlocked: () => {
+              if (run !== epoch || slot.index !== at) return;
+              if (!muted) return playSilently(slot);
+              paused = true;
+              controls();
+            },
           },
         });
       }
@@ -336,8 +356,7 @@
     learn.disabled = !e.lesson && !e.lessonOnly;
     q('.feed-hint span').textContent = t('החליקו למעלה לריקוד הבא', 'Swipe up for the next dance');
     q('.feed-save').replaceChildren(favorite(e.g));
-    q('.feed-talk').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(recording().id);
-    label(q('.feed-talk'), t('תגובות ביוטיוב', 'Comments on YouTube'));
+    if (q('.feed-talk')) label(q('.feed-talk'), t('תגובות', 'Comments')); // Absent while comments have no service to keep them.
     q('.feed-fit').innerHTML = whole ? ICONS.fill : ICONS.whole;
     label(q('.feed-fit'), whole ? t('מילוי המסך', 'Fill the screen') : t('התמונה המלאה', 'Show the whole picture'));
     q('.feed-sound').innerHTML = muted ? ICONS.muted : ICONS.loud;
@@ -352,38 +371,68 @@
     syncFavorites();
   }
 
-  // Gestures. A transparent layer over the player receives them, since iframes swallow touches.
-  let drag = null, wheelLock = 0;
-  stage.addEventListener('pointerdown', (e) => {
-    if (e.button || !e.isPrimary) return;
-    drag = { x: e.clientX, y: e.clientY, axis: null, time: e.timeStamp };
-    stage.setPointerCapture(e.pointerId);
-    feed.classList.remove('is-nudging');
+  // Gestures. A transparent layer over the player receives them, since iframes swallow touches. A swipe may also begin on a button.
+  let drag = null, pinch = null, wheelLock = 0;
+  const fingers = new Map();
+  const spread = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  column.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    if (e.isPrimary) fingers.clear();
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (fingers.size === 2) {
+      drag = null;
+      pinch = { from: spread(), done: false };
+      feed.classList.remove('is-dragging');
+      return place();
+    }
+    if (!e.isPrimary) return;
+    pinch = null;
+    drag = { x: e.clientX, y: e.clientY, axis: null, time: e.timeStamp, onVideo: stage.contains(e.target) };
+    if (drag.onVideo) stage.setPointerCapture(e.pointerId);
+    if (drag.onVideo) feed.classList.remove('is-nudging'); // On a button this waits for a swipe, or the button would shift away mid-tap.
   });
-  stage.addEventListener('pointermove', (e) => {
+  column.addEventListener('pointermove', (e) => {
+    if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && fingers.size === 2 && !pinch.done) {
+      const ratio = spread() / pinch.from;
+      if (ratio < PINCH && ratio > 1 / PINCH) return;
+      pinch.done = true;
+      return setWhole(ratio < 1);
+    }
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.axis && Math.hypot(dx, dy) > 9) drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
     if (!drag.axis) return;
+    if (!drag.onVideo && !stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId); // The button under the finger is no longer being pressed.
+    feed.classList.remove('is-nudging');
     feed.classList.add('is-dragging');
     const towards = dx * side() < 0; // Pulling the other pane into view.
     const free = lesson ? !towards : towards && item().lesson;
     drag.axis === 'x' ? place(free ? dx : dx * 0.18, 0) : place(0, dy);
   });
   const release = (e) => {
+    fingers.delete(e.pointerId);
     if (!drag) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, { axis, time } = drag, quick = e.timeStamp - time < 260;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, { axis, time, onVideo } = drag, quick = e.timeStamp - time < 260;
     drag = null;
     feed.classList.remove('is-dragging');
     if (e.type === 'pointercancel') return place();
-    if (!axis) return toggle();
+    if (!axis) return onVideo ? toggle() : undefined;
     const far = (d, size) => Math.abs(d) > (quick ? 32 : size * 0.18);
     if (axis === 'y' && far(dy, column.clientHeight)) return userMove(dy < 0 ? 1 : -1);
     if (axis === 'x' && far(dx, column.clientWidth)) return showLesson(dx * side() < 0);
     place();
   };
-  stage.addEventListener('pointerup', release);
-  stage.addEventListener('pointercancel', release);
+  column.addEventListener('pointerup', release);
+  column.addEventListener('pointercancel', release);
+  column.addEventListener('dragstart', (e) => e.preventDefault());
+  // Safari would otherwise magnify the whole page, or show all its tabs. It has to be told from the very first movement.
+  const magnified = () => (window.visualViewport?.scale || 1) > 1.01; // A page already magnified must stay free to shrink back.
+  const claim = (e) => {
+    if (magnified() || !e.cancelable || (e.type === 'touchstart' && e.touches.length < 2)) return;
+    e.preventDefault();
+  };
+  for (const type of ['touchstart', 'touchmove', 'gesturestart', 'gesturechange']) feed.addEventListener(type, claim, { passive: false });
   feed.addEventListener('wheel', (e) => {
     e.preventDefault();
     const now = Date.now(), sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY), d = sideways ? e.deltaX : e.deltaY;
@@ -409,12 +458,15 @@
     if (!muted) unlockSound();
     controls();
   };
-  q('.feed-fit').onclick = () => {
-    whole = !whole;
+  function setWhole(next) {
+    if (next === whole) return;
+    whole = next;
     write('feed-whole', whole);
     slots.forEach(frameSlot);
     controls();
-  };
+  }
+  q('.feed-fit').onclick = () => setWhole(!whole);
+  q('.feed-talk').onclick = () => document.dispatchEvent(new CustomEvent('nissim-open-comments', { detail: { key: item().g.key, video: recording().id } }));
   q('.feed-language').onclick = changeLanguage;
   document.addEventListener('nissim-language-change', () => {
     if (!active) return;
@@ -455,6 +507,7 @@
     clearTimeout(nudgeTimer);
     for (const slot of slots) {
       clearTimeout(slot.watchdog);
+      clearInterval(slot.guard);
       slot.api?.destroy?.();
       Object.assign(slot, { api: null, ready: false, index: null, id: null, wanted: null, playing: false });
       slot.tile.classList.remove('is-playing');

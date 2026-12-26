@@ -1,0 +1,32 @@
+/* Comments sheet, sized for older dancers and low vision. The dance stays in view above it. */
+dialog.talk { --paper: #0f1f36; --words: #fff; --quiet: #d5e4f1; --edge: #6d8aa8; --accent: #ffce7a; --on-accent: #14263b; --alert: #ffb4a8; width: min(100%, 560px); max-width: none; height: 74dvh; max-height: none; margin: auto auto 0; padding: 0 18px calc(32px + env(safe-area-inset-bottom)); border: 0; border-radius: 22px 22px 0 0; background: var(--paper); color: var(--words); font-family: Heebo, sans-serif; overflow-y: auto; overscroll-behavior: contain; }
+body.light dialog.talk { --paper: #fff; --words: #14263b; --quiet: #33495f; --edge: #6d8297; --accent: #0b57a4; --on-accent: #fff; --alert: #a3190f; }
+dialog.talk::backdrop { background: #060d1a66; backdrop-filter: none; }
+.talk[open] { animation: talk-rise .28s cubic-bezier(.16, 1, .3, 1); }
+@keyframes talk-rise { from { transform: translateY(40%); opacity: 0; } }
+@keyframes talk-arrive { from { transform: translateY(-14px); opacity: 0; } }
+.talk header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -18px; padding: 12px 18px; background: var(--paper); }
+.talk h2 { outline: 0; min-width: 0; margin: 0; font: 700 30px/1.1 'Frank Ruhl Libre', serif; overflow-wrap: anywhere; }
+.talk .talk-close { flex: none; min-height: 52px; padding: 0 4px; border: 0; background: none; color: inherit; font: 700 20px Heebo, sans-serif; }
+.talk form { display: grid; gap: 8px; }
+.talk [hidden] { display: none; }
+.talk label { font-size: 20px; font-weight: 600; }
+.talk textarea, .talk #talkName { width: 100%; box-sizing: border-box; margin: 0 0 6px; padding: 12px 14px; border: 2px solid var(--edge); border-radius: 14px; background: none; color: inherit; font: 400 22px/1.35 Heebo, sans-serif; box-shadow: none; resize: none; }
+.talk #talkName { min-height: 56px; }
+.talk textarea:focus, .talk #talkName:focus { outline: 0; border-color: var(--accent); }
+.talk .talk-send { min-height: 60px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); font: 700 22px Heebo, sans-serif; }
+.talk .talk-send:disabled { opacity: .6; }
+.talk button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.talk-trap { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.talk p { margin: 0; }
+.talk-error { color: var(--alert); font-size: 20px; }
+.talk-note { font-size: 20px; line-height: 1.4; color: var(--quiet); }
+.talk ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.talk li { padding: 16px 0; border-top: 1px solid color-mix(in srgb, var(--edge) 50%, transparent); }
+.talk li.is-new { animation: talk-arrive .3s cubic-bezier(.16, 1, .3, 1); }
+.talk-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.talk-who strong { font-size: 22px; overflow-wrap: anywhere; }
+.talk-who time { font-size: 18px; color: var(--quiet); }
+.talk .talk-text { margin-top: 4px; font-size: 22px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-height: 520px) { dialog.talk { height: 100dvh; border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .talk[open], .talk li.is-new { animation: none; } }
