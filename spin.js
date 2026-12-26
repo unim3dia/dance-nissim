@@ -49,7 +49,7 @@
   document.body.prepend(deck);
   const svg = (d) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
   deck.innerHTML = `<canvas aria-hidden="true"></canvas><div class="console">
-<div class="rail"><button id="browse">${svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}<span></span></button><a class="insignia" href="#tv"></a><div class="rail-end"><button class="find-open"></button><button id="deckLanguage"></button></div></div>
+<div class="rail"><button id="browse">${svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}<span></span></button><a class="insignia" href="#tv"></a><div class="rail-end"><a class="tv-shortcut" href="#tv" aria-label="Nissim TV" title="Nissim TV"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M11 4l5 5 5-5"/><rect x="4" y="9" width="24" height="17" rx="4"/><path d="M23 14.5v.1M23 19v.1"/><rect x="8" y="13" width="11" height="9" rx="2"/></svg></a><button class="find-open"></button><button id="deckLanguage"></button></div></div>
 <div class="turntable" role="slider" tabindex="0" aria-valuemin="1"><div class="platter"></div><div class="rotor"></div><div class="marker"></div><div class="window"></div><div class="screen" hidden></div></div>
 <div class="radio" hidden><div class="radioBar"><button class="exitRadio"></button><button id="dialSound" type="button"></button><span class="remaining" dir="ltr"></span><button class="full"></button></div></div>
 <div class="notice" role="status"></div><div class="caption" aria-live="polite"><h1><button class="song"></button></h1><div class="credits"></div></div>

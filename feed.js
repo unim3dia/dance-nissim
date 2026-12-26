@@ -3,6 +3,8 @@
   const START_OFFSET = { dance: 10, live: 0, teaching: 0 }; // Dances open with a title card, so skip past it.
   const SLOTS = 3; // One player each for the previous, current and next dance.
   const NUDGE_FIRST = 2500, NUDGE_AGAIN = 15000, NUDGE_LINGER = 45000;
+  const iconOf = (selector) => document.querySelector('.header-tools > ' + selector + ' svg').outerHTML;
+  const DIAL_ICON = iconOf('.dial-link'), TV_ICON = iconOf('.tv-link');
   const VIDEO_SHAPE = 4 / 3;
   const LONG_NAME = 22; // Characters. Longer names use a smaller, still large, size.
   const OVERSCAN = 1.02; // Old tapes have ragged edges.
@@ -32,7 +34,7 @@
     <div class="feed-stage"></div>
     <header class="feed-top"><a class="feed-logo" href="#tv"><img src="assets/nissim-tv-logo-feed.webp?v=faces1" alt="" width="61" height="64"></a>
       <div class="feed-tabs" role="group"><button data-kind="0"></button><button data-kind="1"></button></div>
-      <div class="feed-links"><button class="find-open"></button><button class="feed-language"></button><a class="feed-library" href="#collection">${ICONS.grid}</a></div></header>
+      <div class="feed-links"><a class="feed-dial" href="#dial">${DIAL_ICON}</a><a class="feed-tv" href="#tv" aria-label="Nissim TV" title="Nissim TV">${TV_ICON}</a><button class="find-open"></button><button class="feed-language"></button><a class="feed-library" href="#collection">${ICONS.grid}</a></div></header>
     <div class="feed-hint" aria-hidden="true">${ICONS.up}<span></span></div>
     <div class="feed-actions"><div class="feed-save"></div><a class="feed-talk" target="_blank" rel="noopener">${ICONS.talk}</a><button class="feed-fit"></button><button class="feed-sound"></button></div>
     <div class="feed-status" role="status"></div></div>`;
@@ -253,6 +255,10 @@
     history.replaceState(null, '', '#feed/' + id);
     planNudge();
   }
+  function remember() {
+    recent = [item().g.key, ...recent.filter((k) => k !== item().g.key)].slice(0, 40);
+    write('recent', recent);
+  }
   function move(step) {
     if (!active) return;
     // The slot left behind returns to the dance, so coming back never lands on a lesson.
@@ -260,8 +266,7 @@
     lesson = false;
     paused = false;
     show();
-    recent = [item().g.key, ...recent.filter((k) => k !== item().g.key)].slice(0, 40);
-    write('recent', recent);
+    remember();
   }
   function userMove(step) {
     swiped = true;
@@ -342,6 +347,7 @@
     label(q('.feed-language'), t('Switch to English', 'מעבר לעברית'));
     label(q('.feed-library'), t('ספריית הריקודים', 'Dance library'));
     label(q('.feed-logo'), 'Nissim TV');
+    label(q('.feed-dial'), t('מכונת הריקודים', 'Dance Machine'));
     feed.setAttribute('aria-label', t('פיד ריקודים', 'Dance feed'));
     syncFavorites();
   }
@@ -428,7 +434,9 @@
   function launch(id) {
     active = true;
     epoch++;
-    queue = shuffle(dances.map((g) => entryFor(g)).filter(Boolean));
+    // A new random order every time, with dances watched lately at the back.
+    const mixed = shuffle(dances.map((g) => entryFor(g)).filter(Boolean)), watched = (e) => recent.includes(e.g.key);
+    queue = [...mixed.filter((e) => !watched(e)), ...mixed.filter(watched)];
     const linked = id && dances.find((g) => g.records.some((v) => v.id === id));
     if (linked) queue = [entryFor(linked, true), ...queue.filter((e) => e.g !== linked)];
     at = 0;
@@ -437,6 +445,7 @@
     muted = true;
     nudges = failures = 0;
     show();
+    remember();
     createPlayers();
     feed.focus({ preventScroll: true });
   }
@@ -452,15 +461,18 @@
     }
   }
   const covered = () => [document.querySelector('.site-header'), document.querySelector('main'), document.querySelector('body > footer'), document.querySelector('.skip')];
+  // The address follows the dance on screen so it can be shared, but refreshing the page should bring a new one.
+  let refreshed = performance.getEntriesByType('navigation')[0]?.type === 'reload';
   function route() {
     const match = /^(?:#feed(?:\/([\w-]{11}))?)?$/.exec(location.hash), open = !!match;
     feed.hidden = !open;
     document.body.classList.toggle('in-feed', open);
     for (const el of covered()) if (el) el.inert = open;
     if (active) leave();
-    if (!open) return;
+    if (!open) return void (refreshed = false);
     $('libraryMenu').open = false;
-    launch(match[1]);
+    launch(refreshed ? undefined : match[1]);
+    refreshed = false;
   }
   addEventListener('hashchange', route);
   route();
