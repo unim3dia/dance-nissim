@@ -21,8 +21,8 @@
     talk: svg('M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z'),
     muted: svg('M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6'),
     loud: svg('M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8m4-11q7 7 0 14'),
-    whole: svg('M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5'),
-    fill: svg('M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5'),
+    expand: svg('M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5'),
+    shrink: svg('M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5'),
     play: svg('m8 4 13 8-13 8z'),
     up: svg('m5 15 7-7 7 7'),
     grid: svg('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'),
@@ -45,7 +45,7 @@
   const q = (s) => feed.querySelector(s);
   const column = q('.feed-column'), stage = q('.feed-stage');
 
-  let queue = [], at = 0, lesson = false, active = false, muted = true, paused = false, whole = read('feed-whole', false);
+  let queue = [], at = 0, lesson = false, active = false, muted = true, paused = false, whole = read('feed-whole', true);
   let nudgeTimer, nudges = 0, swiped = read('feed-swiped', false), failures = 0, epoch = 0;
 
   const entryFor = (g, allowLessonOnly = false) => {
@@ -357,7 +357,7 @@
     q('.feed-hint span').textContent = t('החליקו למעלה לריקוד הבא', 'Swipe up for the next dance');
     q('.feed-save').replaceChildren(favorite(e.g));
     if (q('.feed-talk')) label(q('.feed-talk'), t('תגובות', 'Comments')); // Absent while comments have no service to keep them.
-    q('.feed-fit').innerHTML = whole ? ICONS.fill : ICONS.whole;
+    q('.feed-fit').innerHTML = whole ? ICONS.expand : ICONS.shrink;
     label(q('.feed-fit'), whole ? t('מילוי המסך', 'Fill the screen') : t('התמונה המלאה', 'Show the whole picture'));
     q('.feed-sound').innerHTML = muted ? ICONS.muted : ICONS.loud;
     q('.feed-sound').classList.toggle('is-muted', muted);
