@@ -35,7 +35,7 @@ body.light .finder { --paper: #fff; --words: #14263b; --quiet: #33495f; --edge: 
 .header-tools > .dial-link, #television .bar .dial-link:not(.library-menu-panel *) { width: 46px; height: 46px; min-width: 0; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; }
 .header-tools > .dial-link span, #television .bar > div > .dial-link span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .header-tools > .dial-link svg { width: 28px; height: 28px; flex: none; }
-.header-tools > .tv-link { background: linear-gradient(#12253d, #12253d) padding-box, linear-gradient(125deg, #aaebff, #3f8cff) border-box; }
+.header-tools > .tv-link { border: 2px solid transparent; color: #fff5f8; background: linear-gradient(#12253d, #12253d) padding-box, linear-gradient(125deg, #aaebff, #3f8cff) border-box; }
 .tv-shortcut { display: grid; place-items: center; width: 40px; height: 44px; color: #d5ecff; }
 .tv-shortcut svg, .feed-links > .feed-tv svg, .feed-links > .feed-dial svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 #deck .rail .tv-shortcut svg, #deck .rail .find-open svg { width: 26px; height: 26px; }

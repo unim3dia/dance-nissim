@@ -491,13 +491,10 @@ body.spinning:before {
   gap: 8px;
   min-height: 46px;
   padding: 6px 16px;
-  border-radius: 15px;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(#14122e, #181530) padding-box,
-    linear-gradient(125deg, #ffb285, #ff338e, #ba24ff) border-box;
-  box-shadow: inset 0 1px 2px #ffffff70, 0 0 15px #ff338e77, 0 2px 6px #0005;
-  color: #fff5f8;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--control-border);
+  background: var(--input);
+  color: var(--text);
   font:
     600 17px Heebo,
     sans-serif;
@@ -505,8 +502,13 @@ body.spinning:before {
   text-decoration: none;
 }
 .dial-link:hover {
-  color: #fff;
-  filter: brightness(1.06);
+  background: var(--accent-wash);
+  border-color: var(--accent);
+}
+body.light .site-header .header-tools > .dial-link:not(.tv-link) {
+  color: var(--sky-on-blue);
+  background: #103f59;
+  border-color: #79aac8;
 }
 .dial-link svg {
   width: 25px;
