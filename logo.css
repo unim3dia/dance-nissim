@@ -13,6 +13,13 @@
 .is-on .tv-mark-picture::after { animation: tv-flash .6s .06s ease-out backwards; }
 .is-on .tv-mark-picture img { animation: tv-dance 1.5s .3s ease-in-out infinite backwards; }
 
+/* The phone is always on, showing the start of the line. Pressed, the view pans along it to the rest of the dancers. */
+.is-phone .tv-mark-screen { opacity: 1; -webkit-mask-image: url('assets/logo-phone-screen.webp?v=phone7'); mask-image: url('assets/logo-phone-screen.webp?v=phone7'); }
+.is-phone .tv-mark-picture { transform: none; }
+.is-phone .tv-mark-picture img { left: 33.8%; top: 33.6%; width: 102.5%; height: 41.8%; }
+.is-on .is-phone .tv-mark-picture, .is-on .is-phone .tv-mark-picture::after { animation: none; }
+.is-on .is-phone .tv-mark-picture img { animation: none; transform: translateX(-67.6%); transition: transform 1.35s cubic-bezier(.45, 0, .3, 1) .1s; }
+
 @keyframes tv-on { 0% { transform: scale(0, .015); } 45% { transform: scale(1, .015); } 100% { transform: none; } }
 @keyframes tv-flash { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
 /* A step to each side with a small lift between, like the line of dancers itself. */

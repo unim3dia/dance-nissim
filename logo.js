@@ -1,12 +1,14 @@
-/* The Nissim TV logo: the television and its banner. Pressing it switches the set on, with the dancers on its screen. */
+/* The Nissim TV logo: a television and its banner on the feed, a phone and the same banner on Nissim TV.
+   Pressing either switches its screen on, with the dancers on it, then opens the other place. */
 (() => {
-  const VERSION = 'on1';
+  const VERSION = 'phone7';
   const WAVE = 3300; // How long the dancers stay when the logo leads nowhere new.
-  const LEAVE = 1600; // How long they are seen before the logo opens Nissim TV.
+  const LEAVE = 1600; // How long they are seen before the logo opens the other place.
   const picture = (part, theme, size) => `<img src="assets/logo-${part}-${theme}.webp?v=${VERSION}" alt="" ${size} draggable="false"`;
-  const figure = (theme) => `<span class="tv-mark is-for-${theme}" aria-hidden="true"><span class="tv-mark-figure">${picture('tv', theme, 'width="480" height="521"')} class="tv-mark-set">
-    <span class="tv-mark-screen"><span class="tv-mark-picture">${picture('dancers', theme, 'width="336" height="180"')}></span></span></span></span>`;
-  window.nissimLogo = (...themes) => themes.map(figure).join('');
+  const figure = (device) => (theme) => `<span class="tv-mark is-${device} is-for-${theme}" aria-hidden="true"><span class="tv-mark-figure">${picture(device, theme, 'width="480" height="521"')} class="tv-mark-set">
+    <span class="tv-mark-screen"><span class="tv-mark-picture">${device === 'phone' ? picture('line', theme, 'width="492" height="218"') : picture('dancers', theme, 'width="336" height="180"')}></span></span></span></span>`;
+  window.nissimLogo = (...themes) => themes.map(figure('tv')).join('');
+  window.nissimPhoneLogo = (...themes) => themes.map(figure('phone')).join('');
 
   let timer;
   const settle = () => {
