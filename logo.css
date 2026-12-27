@@ -1,0 +1,24 @@
+/* The artwork is 800 x 868; the television sits in it at 60,262 and measures 670 x 600. Its screen spans 135,299 to 588,594. */
+.tv-mark { --unit: calc(var(--mark, 54px) / 600); position: relative; display: block; width: calc(670 * var(--unit)); height: var(--mark, 54px); }
+.tv-mark-figure { position: absolute; left: calc(-60 * var(--unit)); top: calc(-262 * var(--unit)); width: calc(800 * var(--unit)); height: calc(868 * var(--unit)); pointer-events: none; }
+.tv-mark-set { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; max-height: none; }
+
+/* Pressed, the set switches on: the name goes dark, a line of light opens into a picture, and the dancers are on the air. */
+.tv-mark-screen { position: absolute; inset: 0; opacity: 0; background: #05080f; -webkit-mask: url('assets/logo-screen.webp?v=on1') 0 0 / 100% 100% no-repeat; mask: url('assets/logo-screen.webp?v=on1') 0 0 / 100% 100% no-repeat; transition: opacity .18s; }
+.tv-mark-picture { position: absolute; inset: 0; background: linear-gradient(#ffe08a 34%, #ff9d3c 70%); transform: scale(0, .015); transform-origin: 45% 51.4%; }
+.tv-mark-picture::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; }
+.tv-mark-picture img { position: absolute; left: 8.4%; top: 36%; width: 73.5%; height: 36.3%; max-width: none; max-height: none; }
+.is-on .tv-mark-screen { opacity: 1; transition: none; }
+.is-on .tv-mark-picture { transform: none; animation: tv-on .42s .06s cubic-bezier(.2, .8, .3, 1) backwards; }
+.is-on .tv-mark-picture::after { animation: tv-flash .6s .06s ease-out backwards; }
+.is-on .tv-mark-picture img { animation: tv-dance 1.5s .3s ease-in-out infinite backwards; }
+
+@keyframes tv-on { 0% { transform: scale(0, .015); } 45% { transform: scale(1, .015); } 100% { transform: none; } }
+@keyframes tv-flash { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+/* A step to each side with a small lift between, like the line of dancers itself. */
+@keyframes tv-dance { 0%, 50%, 100% { transform: translate(0, 0); } 12%, 38% { transform: translate(-4%, -5%); } 25% { transform: translate(-8%, 0); } 62%, 88% { transform: translate(4%, -5%); } 75% { transform: translate(8%, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-mark-screen { transition: none; }
+  .is-on :is(.tv-mark-picture, .tv-mark-picture::after, .tv-mark-picture img) { animation: none; }
+}

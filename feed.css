@@ -37,8 +37,8 @@ body.in-feed { overflow: hidden; }
 
 .feed-top { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: calc(8px + env(safe-area-inset-top)) 10px 34px; background: linear-gradient(#060d1acc, transparent); pointer-events: none; }
 .feed-top > * { pointer-events: auto; }
-.feed-logo { flex: none; display: block; min-height: 48px; }
-.feed-logo img { display: block; width: auto; height: 58px; filter: drop-shadow(0 1px 5px #0008); }
+.feed-logo { flex: none; display: grid; align-items: center; min-height: 58px; }
+.feed-logo .tv-mark { --mark: 52px; filter: drop-shadow(0 1px 5px #0008); }
 .feed-tabs { display: flex; gap: 2px; }
 .feed .feed-tabs button { min-height: 44px; padding: 6px 7px 4px; border: 0; border-bottom: 4px solid transparent; border-radius: 0; background: none; font-size: clamp(19px, 5.8cqi, 23px); font-weight: 700; color: #dce8f2; text-shadow: 0 1px 7px #000d; }
 .feed .feed-tabs button[aria-pressed='true'] { color: #fff; border-color: var(--gold); }
@@ -47,7 +47,7 @@ body.in-feed { overflow: hidden; }
 .feed .feed-links > * { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; background: none; font-weight: 700; text-shadow: 0 1px 7px #000d; }
 
 @container (max-width: 379px) {
-  .feed-logo img { height: 46px; }
+  .feed-logo .tv-mark { --mark: 46px; }
   .feed .feed-links > * { width: 38px; }
   .feed .feed-tabs button { padding-inline: 4px; font-size: 18px; }
 }

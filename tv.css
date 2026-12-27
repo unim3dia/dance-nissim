@@ -841,10 +841,10 @@ body #television .feature #statusTV:empty{display:none}
 /* Let the transparent Nissim TV mark sit directly on the TV header. */
 #television .bar{min-height:120px;height:auto}
 #television .bar #tvHome{flex:none;min-height:0;background:transparent;padding:0}
-#television #tvHome img{display:block;width:145px;height:auto;max-height:110px;object-fit:contain}
-@media(max-width:600px){#television .bar{min-height:88px}#television #tvHome img{width:105px;max-height:80px}}
-@media(max-width:410px){#television #tvHome img{width:88px;max-height:67px}}
+#television #tvHome .tv-mark{--mark:72px}
+@media(max-width:600px){#television .bar{min-height:88px}#television #tvHome .tv-mark{--mark:56px}}
+@media(max-width:410px){#television #tvHome .tv-mark{--mark:50px}}
 
-#television #tvHome .tv-logo-light{display:none}
-body.light #television #tvHome .tv-logo-dark{display:none}
-body.light #television #tvHome .tv-logo-light{display:block}
+#television #tvHome .is-for-light{display:none}
+body.light #television #tvHome .is-for-dark{display:none}
+body.light #television #tvHome .is-for-light{display:block}

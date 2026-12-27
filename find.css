@@ -29,7 +29,7 @@ body.light .finder { --paper: #fff; --words: #14263b; --quiet: #33495f; --edge: 
   #deck .rail > :first-child { width: auto; }
   #television .bar { padding-inline: 8px; }
   #television .bar > div { gap: 3px; }
-  #television #tvHome img { width: 76px; }
+  #television #tvHome .tv-mark { --mark: 46px; }
 }
 /* The Dance Machine and Nissim TV are icons in every top bar; their names stay for screen readers and tooltips. */
 .header-tools > .dial-link, #television .bar .dial-link:not(.library-menu-panel *) { width: 46px; height: 46px; min-width: 0; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; }

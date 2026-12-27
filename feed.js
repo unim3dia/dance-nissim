@@ -34,7 +34,7 @@
   feed.tabIndex = -1;
   feed.innerHTML = `<div class="feed-backdrop" aria-hidden="true"></div><div class="feed-column">
     <div class="feed-stage"></div>
-    <header class="feed-top"><a class="feed-logo" href="#tv"><img src="assets/nissim-tv-logo-feed.webp?v=faces1" alt="" width="61" height="64"></a>
+    <header class="feed-top"><a class="feed-logo" href="#tv">${window.nissimLogo('dark')}</a>
       <div class="feed-tabs" role="group"><button data-kind="0"></button><button data-kind="1"></button></div>
       <div class="feed-links"><a class="feed-dial" href="#dial">${DIAL_ICON}</a><a class="feed-tv" href="#tv" aria-label="Nissim TV" title="Nissim TV">${TV_ICON}</a><button class="find-open"></button><button class="feed-language"></button><a class="feed-library" href="#collection">${ICONS.grid}</a></div></header>
     <div class="feed-hint" aria-hidden="true">${ICONS.up}<span></span></div>
