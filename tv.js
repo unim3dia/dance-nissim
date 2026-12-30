@@ -566,7 +566,7 @@
     tv.hidden = !visible;
     document.body.classList.toggle('onair', visible);
     if (visible) {get('tvlang').after(themeButton);get('lib').hidden=true;get('lib').after($('libraryMenu'));}
-    else {$('textSize').after(themeButton);document.querySelector('.header-tools').append($('libraryMenu'));}
+    else {$('language').after(themeButton);document.querySelector('.header-tools').append($('libraryMenu'));}
     if (visible) {
       $('libraryMenu').open = false;
       window.scrollTo({ top: 0, behavior: 'instant' });

@@ -236,18 +236,13 @@ function updateAutoplayControl(button){button.textContent=t('ניגון אוטו
 function createAutoplayControl(onEnable){const button=element('button','autoplay-toggle');button.type='button';updateAutoplayControl(button);button.onclick=()=>{autoPlay=!autoPlay;write('autoplay',autoPlay);document.querySelectorAll('.autoplay-toggle').forEach(updateAutoplayControl);if(autoPlay)onEnable?.()};return button}
 function preferences(){
   const hour=new Date().getHours(),autoTheme=hour>=7&&hour<19?'light':'dark';
-  const light=read('theme',autoTheme)==='light',large=read('large',true);
-  document.body.classList.toggle('light',light);document.body.classList.toggle('large',large);
-  const size=$('textSize'),sizeLabel=t('טקסט גדול','Larger text');
-  size.setAttribute('aria-pressed',large);size.setAttribute('aria-label',sizeLabel);
-  size.title=large?t('מעבר לטקסט בגודל רגיל','Use standard text size'):t('הגדלת הטקסט','Use larger text');
-  size.querySelector('.text-small').textContent=lang==='he'?'א':'a';
-  size.querySelector('.text-large').textContent=lang==='he'?'א':'A';
+  const light=read('theme',autoTheme)==='light';
+  document.body.classList.toggle('light',light);document.body.classList.add('large'); // Always the larger letters; there is no switch.
   const theme=$('theme'),themeLabel=light?t('מעבר לתצוגה כהה','Switch to dark mode'):t('מעבר לתצוגה בהירה','Switch to light mode');
   theme.setAttribute('aria-label',themeLabel);theme.title=themeLabel;
   theme.querySelector('.sun-icon').hidden=light;theme.querySelector('.moon-icon').hidden=!light;
 }
-$('language').onclick=changeLanguage;$('dialogLanguage').onclick=changeLanguage;$('theme').onclick=()=>{write('theme',document.body.classList.contains('light')?'dark':'light');preferences()};$('textSize').onclick=()=>{write('large',!read('large',true));preferences()};$('filterToggle').onclick=()=>{$('filters').hidden=!$('filters').hidden;$('filterToggle').setAttribute('aria-expanded',!$('filters').hidden)};
+$('language').onclick=changeLanguage;$('dialogLanguage').onclick=changeLanguage;$('theme').onclick=()=>{write('theme',document.body.classList.contains('light')?'dark':'light');preferences()};$('filterToggle').onclick=()=>{$('filters').hidden=!$('filters').hidden;$('filterToggle').setAttribute('aria-expanded',!$('filters').hidden)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)preferences()});
 document.addEventListener('click',e=>{for(const id of ['libraryMenu']){const menu=$(id);if(menu.open&&!menu.contains(e.target))menu.open=false}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const id of ['libraryMenu']){const menu=$(id);if(menu.open){menu.open=false;menu.querySelector('summary').focus()}}}});
 function localizeControls(){$('closeDialog').setAttribute('aria-label',t('סגירה','Close'));$('closeDialog').title=t('סגירה','Close');$('filterToggle').setAttribute('aria-label',t('סינון לפי כוריאוגרף, סוג ריקוד ושנה','Filter by choreographer, formation and year'));$('tabs').setAttribute('aria-label',t('הספרייה','Collection'));$('sort').setAttribute('aria-label',t('סדר תצוגה','Sort by'));const menu=$('libraryMenu').querySelector('summary'),menuLabel=t('תפריט','Menu');menu.setAttribute('aria-label',menuLabel);menu.title=menuLabel;document.querySelectorAll('#language,[data-language-switch]').forEach(updateLanguageControl);syncFavorites()}
