@@ -21,8 +21,10 @@
     talk: svg('M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z'),
     muted: svg('M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6'),
     loud: svg('M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8m4-11q7 7 0 14'),
-    expand: svg('M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5'),
-    shrink: svg('M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5'),
+    expand: svg('M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7'),
+    shrink: svg('M19 11h-6V5m0 6 7-7M5 13h6v6m0-6-7 7'),
+    full: svg('M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5'),
+    unfull: svg('M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5'),
     play: svg('m8 4 13 8-13 8z'),
     up: svg('m5 15 7-7 7 7'),
     grid: svg('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'),
@@ -40,6 +42,7 @@
     <div class="feed-hint" aria-hidden="true">${ICONS.up}<span></span></div>
     <div class="feed-actions"><div class="feed-save"></div><button class="feed-talk">${ICONS.talk}</button><button class="feed-sound"></button></div>
     <button class="feed-round feed-fit"></button>
+    <button class="feed-round feed-full"></button>
     <div class="feed-status" role="status"></div></div>`;
   document.body.append(feed);
   const q = (s) => feed.querySelector(s);
@@ -84,8 +87,8 @@
     const W = column.clientWidth, H = column.clientHeight;
     const [focus = 50, top = 0, bottom = 0] = framing[id] || [];
     const visible = 1 - (top + bottom) / 100;
-    const height = whole ? W / VIDEO_SHAPE : Math.max(H / visible, W / VIDEO_SHAPE) * OVERSCAN, width = height * VIDEO_SHAPE;
-    const left = whole ? 0 : Math.min(0, Math.max(W - width, W / 2 - (width * focus) / 100));
+    const height = whole ? Math.min(H, W / VIDEO_SHAPE) : Math.max(H / visible, W / VIDEO_SHAPE) * OVERSCAN, width = height * VIDEO_SHAPE;
+    const left = whole ? (W - width) / 2 : Math.min(0, Math.max(W - width, W / 2 - (width * focus) / 100));
     const y = whole ? (H - height) / 2 : (H - height * visible) / 2 - (height * top) / 100;
     const extra = height * margin;
     Object.assign(box.style, { width: width + 'px', height: height + 2 * extra + 'px', transform: `translate(${left}px,${y - extra}px)`, clipPath: `inset(${extra}px 0)` });
@@ -359,6 +362,8 @@
     if (q('.feed-talk')) label(q('.feed-talk'), t('תגובות', 'Comments')); // Absent while comments have no service to keep them.
     q('.feed-fit').innerHTML = whole ? ICONS.expand : ICONS.shrink;
     label(q('.feed-fit'), whole ? t('מילוי המסך', 'Fill the screen') : t('התמונה המלאה', 'Show the whole picture'));
+    q('.feed-full').innerHTML = full ? ICONS.unfull : ICONS.full;
+    label(q('.feed-full'), full ? t('יציאה ממסך מלא', 'Exit full screen') : t('מסך מלא', 'Full screen'));
     q('.feed-sound').innerHTML = muted ? ICONS.muted : ICONS.loud;
     q('.feed-sound').classList.toggle('is-muted', muted);
     label(q('.feed-sound'), muted ? t('הפעלת קול', 'Turn sound on') : t('השתקה', 'Mute'));
@@ -466,6 +471,19 @@
     controls();
   }
   q('.feed-fit').onclick = () => setWhole(!whole);
+  // Full screen clears everything off the picture. Where the browser can, it also hides its own bars (iPhone Safari cannot).
+  let full = false;
+  function setFull(next) {
+    if (next === full) return;
+    full = next;
+    feed.classList.toggle('is-full', full);
+    if (full) feed.requestFullscreen?.().catch(() => {}); // The cleared screen already works if the browser says no.
+    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    controls();
+  }
+  q('.feed-full').onclick = () => setFull(!full);
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setFull(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setFull(false); });
   q('.feed-talk').onclick = () => document.dispatchEvent(new CustomEvent('nissim-open-comments', { detail: { key: item().g.key, video: recording().id } }));
   q('.feed-language').onclick = changeLanguage;
   document.addEventListener('nissim-language-change', () => {
@@ -502,6 +520,7 @@
     feed.focus({ preventScroll: true });
   }
   function leave() {
+    setFull(false);
     active = false;
     epoch++;
     clearTimeout(nudgeTimer);

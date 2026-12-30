@@ -54,6 +54,11 @@ body.in-feed { overflow: hidden; }
 
 /* Always on the right, under the thumb of a hand holding the phone, in both languages. */
 .feed-fit { position: absolute; z-index: 3; right: 10px; top: calc(80px + env(safe-area-inset-top)); }
+.feed-full { position: absolute; z-index: 3; right: 10px; top: calc(146px + env(safe-area-inset-top)); }
+.feed.is-full .feed-column { width: 100%; box-shadow: none; }
+.feed.is-full :is(.feed-top, .feed-actions, .feed-fit, .feed-hint, .feed-caption, .feed-shade) { display: none; }
+.feed.is-full .feed-full { top: calc(12px + env(safe-area-inset-top)); opacity: .7; }
+.feed.is-full.is-nudging .feed-tile { animation: none; }
 .feed-actions { position: absolute; z-index: 3; inset-inline-end: 10px; bottom: calc(22px + env(safe-area-inset-bottom)); display: grid; gap: 13px; }
 .feed :is(.feed-actions :is(a, button), .feed-round) { width: 56px; height: 56px; min-width: 0; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: #0a1526a6; color: #fff; box-shadow: none; transition: background .2s, scale .15s; }
 .feed :is(.feed-actions :is(a, button), .feed-round):hover { background: #0a1526e6; }
@@ -75,3 +80,6 @@ body.in-feed { overflow: hidden; }
   .is-nudging :is(.feed-tile, .feed-actions) { animation: none; }
   .is-nudging .feed-caption { opacity: 0; }
 }
+/* A muted video keeps its sound button, even with everything else cleared away. */
+.feed.is-full .feed-actions:has(.is-muted) { display: grid; }
+.feed.is-full .feed-actions > :not(.is-muted) { display: none; }

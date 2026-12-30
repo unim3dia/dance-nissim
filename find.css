@@ -48,3 +48,7 @@ body.light .finder { --paper: #fff; --words: #14263b; --quiet: #33495f; --edge: 
   .site-header .brand-mark { display: grid; width: 32px; height: 32px; }
   .header-tools > :is(.dial-link, .header-control) { width: 40px; min-width: 0; height: 42px; padding: 0; }
 }
+.header-tools > .find-open { display: grid; place-items: center; padding: 0; }
+@media (max-width: 340px) { .header-tools { gap: 2px; } .site-header .header-tools > :is(.dial-link, .header-control, #language), .header-tools > .library-menu summary { width: 36px; min-width: 0; } }
+/* The library is long: its top bar, with search, stays in reach while scrolling. */
+.site-header { position: sticky; top: 0; z-index: 30; background: var(--bg); }
