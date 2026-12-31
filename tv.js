@@ -257,7 +257,7 @@
     get('by').textContent = [meta(g), record().type === 'teaching' ? t('לימוד', 'Lesson') : '']
       .filter(Boolean)
       .join(' · ');
-    get('like').replaceChildren(favorite(g));
+    get('like').replaceChildren(favorite(g), shareButton(g, () => record().id));
     syncFavorites();
     for (const [id, txt] of [
       ['prev', t('הקודם', 'Previous')],

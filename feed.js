@@ -40,7 +40,7 @@
       <div class="feed-tabs" role="group"><button data-kind="0"></button><button data-kind="1"></button></div>
       <div class="feed-links"><a class="feed-dial" href="#dial">${DIAL_ICON}</a><a class="feed-tv" href="#tv" aria-label="Nissim TV" title="Nissim TV">${TV_ICON}</a><button class="find-open"></button><button class="feed-language"></button><a class="feed-library" href="#collection">${ICONS.grid}</a></div></header>
     <div class="feed-hint" aria-hidden="true">${ICONS.up}<span></span></div>
-    <div class="feed-actions"><div class="feed-save"></div><button class="feed-talk">${ICONS.talk}</button><button class="feed-sound"></button></div>
+    <div class="feed-actions"><div class="feed-save"></div><div class="feed-pass"></div><button class="feed-talk">${ICONS.talk}</button><button class="feed-sound"></button></div>
     <button class="feed-round feed-fit"></button>
     <button class="feed-round feed-full"></button>
     <div class="feed-status" role="status"></div></div>`;
@@ -359,6 +359,7 @@
     learn.disabled = !e.lesson && !e.lessonOnly;
     q('.feed-hint span').textContent = t('החליקו למעלה לריקוד הבא', 'Swipe up for the next dance');
     q('.feed-save').replaceChildren(favorite(e.g));
+    q('.feed-pass').replaceChildren(shareButton(e.g, () => recording().id));
     if (q('.feed-talk')) label(q('.feed-talk'), t('תגובות', 'Comments')); // Absent while comments have no service to keep them.
     q('.feed-fit').innerHTML = whole ? ICONS.expand : ICONS.shrink;
     label(q('.feed-fit'), whole ? t('מילוי המסך', 'Fill the screen') : t('התמונה המלאה', 'Show the whole picture'));
@@ -371,7 +372,7 @@
     label(q('.feed-language'), t('Switch to English', 'מעבר לעברית'));
     label(q('.feed-library'), t('ספריית הריקודים', 'Dance library'));
     label(q('.feed-logo'), 'Nissim TV');
-    label(q('.feed-dial'), t('מכונת הריקודים', 'Dance Machine'));
+    label(q('.feed-dial'), t('מכונת הזמן לריקודים', 'Dance Time Machine'));
     feed.setAttribute('aria-label', t('פיד ריקודים', 'Dance feed'));
     syncFavorites();
   }

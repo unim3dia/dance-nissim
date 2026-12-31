@@ -1,4 +1,4 @@
-// Dance search shared by the feed, Nissim TV and the Dance Machine. The page that is open plays the chosen dance its own way.
+// Dance search shared by the feed, Nissim TV and the Dance Time Machine. The page that is open plays the chosen dance its own way.
 (() => {
   const LIMIT = 40, RECENT = 6;
   const glyph = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm4.8 11.3L21 21"/></svg>';

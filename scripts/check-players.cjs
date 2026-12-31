@@ -58,6 +58,7 @@ const context = vm.createContext({
   kind: record => record.type,
   name: () => 'Creator', shape: () => 'Couples',
   favorite: () => new Node('button'),
+  shareButton: () => new Node('button'),
   image: () => new Node('img'),
   danceVideo: mockVideo,
   featuredRecordings: () => [demo, lesson],

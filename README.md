@@ -26,7 +26,7 @@ Run `node scripts/check-pairings.cjs` for source-type, pairing, favorites, and d
 
 `talk.js` and `talk.css` provide the comments sheet. The comments are kept by the small service in `comments/`, which has its own README. Until its address is filled in, the comment button is hidden on the public site.
 
-`find.js` and `find.css` provide the search behind the magnifying glass on the feed, Nissim TV and the Dance Machine. It matches Hebrew and English names and creators, allowing for spelling variants, and sends a `nissim-play-dance` event; whichever page is open plays the dance its own way.
+`find.js` and `find.css` provide the search behind the magnifying glass on the feed, Nissim TV and the Dance Time Machine. It matches Hebrew and English names and creators, allowing for spelling variants, and sends a `nissim-play-dance` event; whichever page is open plays the dance its own way.
 
 ## Visual system
 

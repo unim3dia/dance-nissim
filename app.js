@@ -179,7 +179,7 @@ function renderDance(){
   $('danceDialog').setAttribute('aria-label',title(g));
   const heading=element('h2','',title(g));heading.tabIndex=-1;
   const details=element('div','details',[name(g.main),shape(g.main),g.records.find(v=>v.year)?.year].filter(Boolean).join(' · '));
-  const headingRow=element('div','dance-heading');headingRow.append(heading,favorite(g));
+  const headingRow=element('div','dance-heading');headingRow.append(heading,favorite(g),shareButton(g,()=>player.dataset.recordingId));
   const recordings=element('div','recordings'),featured=featuredRecordings(g);
   recordings.setAttribute('role','group');recordings.setAttribute('aria-label',t('בחירת סרטון','Choose a video'));
   function select(v,play=true){

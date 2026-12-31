@@ -130,7 +130,7 @@
       'סובבו את התקליט או החליקו בין השנים',
       'Spin the record or slide through the years',
     );
-    deck.setAttribute('aria-label', t('מכונת הריקודים', 'Dance Machine'));
+    deck.setAttribute('aria-label', t('מכונת הזמן לריקודים', 'Dance Time Machine'));
     for (const [el, label, max] of [
       [disc, t('בחירת ריקוד', 'Select dance'), list.length],
       [tuner, t('שנת הריקוד', 'Dance year'), years.length],
@@ -267,7 +267,7 @@
     tuner.setAttribute('aria-valuetext', label);
     q('.go').setAttribute('aria-label', t('צפייה בריקוד ', 'Play ') + title(g));
     const had = q('#saveSlot').contains(document.activeElement);
-    q('#saveSlot').replaceChildren(favorite(g));
+    q('#saveSlot').replaceChildren(favorite(g), shareButton(g));
     syncFavorites();
     controls();
     if (session && changed) tune(session);
