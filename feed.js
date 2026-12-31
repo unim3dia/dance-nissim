@@ -34,7 +34,7 @@
   feed.id = 'feed';
   feed.hidden = true;
   feed.tabIndex = -1;
-  feed.innerHTML = `<div class="feed-backdrop" aria-hidden="true"></div><div class="feed-column">
+  feed.innerHTML = `<div class="feed-backdrop" aria-hidden="true"><div class="room-skirt"></div><div class="room-ground"><canvas class="room-floor" width="900" height="900"></canvas><div class="room-shine"></div></div><img class="room-mirror" alt=""><div class="room-lift"></div></div><div class="feed-column">
     <div class="feed-stage"></div>
     <header class="feed-top"><a class="feed-logo" href="#tv">${window.nissimLogo('dark')}</a>
       <div class="feed-tabs" role="group"><button data-kind="0"></button><button data-kind="1"></button></div>
@@ -274,7 +274,8 @@
     load(slot, id, !paused);
     clearTimeout(slot.watchdog);
     slot.watchdog = setTimeout(() => { if (slot.index === at && !slot.playing && !paused && slot.ready) skipBroken(slot); }, 15000);
-    q('.feed-backdrop').style.backgroundImage = `url(${still(id)})`;
+    q('.room-mirror').src = still(id);
+    window.feedRoom?.(at);
     history.replaceState(null, '', '#feed/' + id);
     planNudge();
   }
